@@ -1,6 +1,6 @@
 /* WolFloW · CONTROL LABORAL — service worker: la app funciona sin internet una vez instalada.
    Para publicar cambios en la mini-app: subir VERSION (el móvil descarga lo nuevo y recarga solo). */
-var VERSION = "wfcl-1.0.0";
+var VERSION = "wfcl-1.0.1";
 var ARCHIVOS = ["./", "index.html", "app.css", "app.js", "wfcl.js", "qrcode.js", "jsQR.js", "manifest.webmanifest",
                 "logo.png", "icono-180.png", "icono-192.png", "icono-512.png"];
 
