@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0F12">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WolFloW">
+<title>WolFloW Fichaje</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="cabecera">
+  <img class="logo" src="logo.png" alt="" width="40" height="40">
+  <div class="marca">
+    <span class="marca-nombre">WolFloW</span>
+    <span class="marca-sub" data-t="sub">CONTROL LABORAL</span>
+  </div>
+  <button type="button" id="btn-idioma" class="btn-idioma" aria-label="Idioma / Langue">FR</button>
+</header>
+
+<main>
+  <!-- Sin vincular -->
+  <section id="v-inicio" class="vista" hidden>
+    <h1 data-t="tit_inicio">Vincula tu móvil</h1>
+    <div id="aviso-ios" class="aviso" hidden>
+      <strong data-t="ios_instalar_tit">Primero, instala la app</strong>
+      <p data-t="ios_instalar"></p>
+    </div>
+    <p data-t="txt_inicio"></p>
+    <button type="button" id="btn-escanear" class="btn btn-oro" data-t="btn_escanear">ESCANEAR QR</button>
+    <button type="button" id="btn-teclear" class="btn btn-linea" data-t="btn_teclear">TECLEAR EL CÓDIGO</button>
+    <div id="aviso-android" class="nota" hidden>
+      <p data-t="android_instalar"></p>
+      <button type="button" id="btn-instalar" class="btn btn-linea" data-t="btn_instalar" hidden>INSTALAR LA APP</button>
+    </div>
+    <p class="nota" data-t="privacidad"></p>
+  </section>
+
+  <!-- Escanear el QR de vinculación -->
+  <section id="v-escanear" class="vista" hidden>
+    <h1 data-t="esc_tit">Escanea el QR de vinculación</h1>
+    <div class="visor">
+      <video id="video" playsinline muted autoplay></video>
+      <div class="esquinas" aria-hidden="true"></div>
+    </div>
+    <p id="esc-estado" class="estado" role="status" aria-live="polite"></p>
+    <button type="button" id="esc-teclear" class="btn btn-linea" data-t="btn_teclear">TECLEAR EL CÓDIGO</button>
+    <button type="button" id="esc-cancelar" class="btn btn-texto" data-t="btn_cancelar">CANCELAR</button>
+    <canvas id="lienzo" hidden></canvas>
+  </section>
+
+  <!-- Teclear el código -->
+  <section id="v-codigo" class="vista" hidden>
+    <h1 data-t="cod_tit">Teclea el código</h1>
+    <form id="form-codigo" novalidate>
+      <label for="codigo" data-t="cod_label">Código de vinculación</label>
+      <input id="codigo" name="codigo" class="campo campo-codigo" autocomplete="off" autocapitalize="characters"
+             autocorrect="off" spellcheck="false" maxlength="40" placeholder="ABCD-EFGH-IJKL-MNOP-QRST-UVWX-YZ23">
+      <label for="nombre" data-t="cod_nombre">Tu nombre (opcional)</label>
+      <input id="nombre" name="nombre" class="campo" autocomplete="name" maxlength="60">
+      <p id="cod-error" class="error" role="alert"></p>
+      <button type="submit" class="btn btn-oro" data-t="btn_vincular">VINCULAR</button>
+      <button type="button" id="cod-cancelar" class="btn btn-texto" data-t="btn_cancelar">CANCELAR</button>
+    </form>
+  </section>
+
+  <!-- Vinculado: el QR para fichar -->
+  <section id="v-ficha" class="vista vista-ficha" hidden>
+    <p class="instruccion" data-t="fic_instr">Acerca la pantalla al lector</p>
+    <div class="qr-caja"><canvas id="qr" aria-label="QR"></canvas></div>
+    <div class="barra" aria-hidden="true"><div id="barra" class="barra-i"></div></div>
+    <p id="fic-nombre" class="nombre"></p>
+    <p id="fic-club" class="club"></p>
+    <p class="nota nota-centro"><span data-t="fic_hora">Hora del móvil:</span> <strong id="fic-hora"></strong><br>
+      <span data-t="fic_brillo"></span></p>
+    <details class="ayuda">
+      <summary data-t="fic_mas">Ayuda</summary>
+      <p data-t="fic_hora_ayuda"></p>
+      <p><span data-t="fic_id">ID del móvil:</span> <code id="fic-id"></code></p>
+      <button type="button" id="btn-desvincular" class="btn btn-peligro" data-t="btn_desvincular">Desvincular este móvil</button>
+    </details>
+  </section>
+
+  <!-- No se puede seguir -->
+  <section id="v-error" class="vista" hidden>
+    <h1 data-t="err_tit">No se puede continuar</h1>
+    <p id="err-texto" class="error"></p>
+  </section>
+</main>
+
+<footer class="pie"><span data-t="pie">WolFloW Management Software</span> · v<span id="version"></span></footer>
+<div id="aviso" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="qrcode.js"></script>
+<script src="wfcl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+WolFloW · CONTROL LABORAL (mini-app para fichar) — librerías de terceros incluidas
+
+qrcode.js — QR Code Generator for JavaScript 1.4.4
+  Copyright (c) 2009 Kazuhiko Arase — licencia MIT (http://www.opensource.org/licenses/mit-license.php)
+  Origen: paquete npm «qrcode-generator@1.4.4», sin cambios.
+
+jsQR.js — jsQR 1.4.0
+  Proyecto jsQR (github.com/cozmo/jsQR) — licencia Apache 2.0; texto completo en LICENCIA-jsQR.txt
+  Origen: paquete npm «jsqr@1.4.0» (dist/jsQR.js), sin cambios.
+
+El resto (index.html, app.js, app.css, wfcl.js, sw.js, iconos) es de WolFloW Management Software.
