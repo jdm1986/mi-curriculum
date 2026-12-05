@@ -5,7 +5,7 @@
    llamadas a internet: la web solo sirve para instalar y actualizar la app. Núcleo: wfcl.js. */
 (function () {
   "use strict";
-  var VERSION = "1.0.0";
+  var VERSION = "1.0.1";
   var W = window.WFCL;
 
   var T = {
@@ -19,7 +19,7 @@
       ios_instalar: "En Safari, pulsa Compartir (el cuadrado con la flecha) y «Añadir a pantalla de inicio». Después abre la app desde ese icono y vincula desde allí: lo que se vincula aquí, en Safari, no pasa a la app del icono.",
       android_instalar: "Para tenerla a mano, instálala: en Chrome, menú ⋮ › «Instalar aplicación» (o «Añadir a pantalla de inicio»).",
       btn_instalar: "INSTALAR LA APP",
-      privacidad: "Este móvil solo guarda una clave para fichar, que no se puede copiar, tu nombre y el club. No guarda tus fichajes ni envía nada por internet. Usar el móvil es voluntario: si lo prefieres, ficha con tu PIN en recepción.",
+      privacidad: "Este móvil solo guarda una clave para fichar, que no se puede copiar, tu nombre y el club. No guarda tus fichajes ni envía nada por internet.",
       esc_tit: "Escanea el QR de vinculación",
       esc_apunta: "Apunta la cámara al QR que enseña WolFloW.",
       esc_abriendo: "Abriendo la cámara…",
@@ -59,7 +59,7 @@
       ios_instalar: "Dans Safari, touchez Partager (le carré avec la flèche) puis « Sur l'écran d'accueil ». Ouvrez ensuite l'app depuis cette icône et associez-la depuis là : ce qui est associé ici, dans Safari, ne passe pas à l'app de l'icône.",
       android_instalar: "Pour l'avoir sous la main, installez-la : dans Chrome, menu ⋮ › « Installer l'application » (ou « Ajouter à l'écran d'accueil »).",
       btn_instalar: "INSTALLER L'APP",
-      privacidad: "Ce téléphone garde seulement une clé pour pointer, impossible à copier, votre nom et le club. Il ne garde pas vos pointages et n'envoie rien sur internet. Utiliser le téléphone est facultatif : si vous préférez, pointez avec votre code PIN à l'accueil.",
+      privacidad: "Ce téléphone garde seulement une clé pour pointer, impossible à copier, votre nom et le club. Il ne garde pas vos pointages et n'envoie rien sur internet.",
       esc_tit: "Scannez le QR d'association",
       esc_apunta: "Visez le QR affiché par WolFloW.",
       esc_abriendo: "Ouverture de la caméra…",
