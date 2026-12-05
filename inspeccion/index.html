@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0E0F12">
+<meta name="color-scheme" content="dark light">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://wolflow-inspeccion.wolflow-inspeccion.workers.dev http://127.0.0.1:* http://localhost:*; base-uri 'none'; form-action 'none'">
+<title>Registro de jornada · Inspección</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="cabecera">
+  <img class="logo" src="logo.png" alt="" width="40" height="40">
+  <div class="marca">
+    <span class="marca-nombre">WolFloW</span>
+    <span class="marca-sub" data-t="sub">REGISTRO DE JORNADA</span>
+  </div>
+  <button type="button" id="btn-salir" class="btn-fino" data-t="salir" hidden>Salir</button>
+  <button type="button" id="btn-idioma" class="btn-fino" aria-label="Idioma / Langue">FR</button>
+</header>
+
+<main id="principal">
+  <!-- Entrar con el código -->
+  <section id="vista-entrar" class="entrar" aria-labelledby="titulo-entrar">
+    <h1 id="titulo-entrar" data-t="titulo">Acceso para la Inspección de Trabajo</h1>
+    <p class="explica" data-t="intro">Escriba el código de acceso que le ha enviado la empresa. El registro se descifra en este navegador: el servidor solo guarda datos cifrados.</p>
+    <form id="form-entrar" class="form-entrar" autocomplete="off" novalidate>
+      <label for="codigo" class="etiqueta" data-t="codigo">Código de acceso</label>
+      <input id="codigo" name="codigo" class="campo-codigo" type="text" inputmode="text" autocapitalize="characters"
+             spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX">
+      <button type="submit" id="btn-entrar" class="btn-oro" data-t="entrar">Entrar</button>
+      <p id="msg-entrar" class="msg" role="alert"></p>
+    </form>
+    <p class="nota" data-t="nota_llave">¿Es usted de la empresa? También puede entrar con la llave de recuperación del club.</p>
+  </section>
+
+  <!-- El registro -->
+  <section id="vista-registro" class="registro" hidden>
+    <div class="ficha">
+      <h1 id="club-nombre" class="club-nombre"></h1>
+      <p id="club-empresa" class="club-empresa"></p>
+      <p id="acceso-info" class="acceso-info"></p>
+      <p id="aviso-congelada" class="aviso" hidden></p>
+    </div>
+    <div class="barra no-imprimir">
+      <label for="sel-mes" class="etiqueta" data-t="mes">Mes</label>
+      <select id="sel-mes" class="sel-mes"></select>
+      <button type="button" id="btn-imprimir" class="btn-fino" data-t="imprimir">Imprimir o guardar en PDF</button>
+      <button type="button" id="btn-csv" class="btn-fino" data-t="csv_mes">CSV de este mes</button>
+      <button type="button" id="btn-csv-todo" class="btn-fino" data-t="csv_todo">CSV de todos los meses</button>
+    </div>
+    <p id="msg-registro" class="msg" role="status"></p>
+    <div id="informe" class="informe" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer class="pie">
+  <p data-t="pie">Cada acceso queda registrado (fecha, IP y país) y la empresa lo ve. Los datos se descifran en este navegador.</p>
+</footer>
+
+<script src="nucleo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
