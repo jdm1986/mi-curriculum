@@ -83,13 +83,16 @@
     return t.split(/\s+/).filter(Boolean).join(" ").slice(0, 60);
   }
 
-  /* QR de vinculación «WFV1|código|nombre|club» → {secreto, nombre, club} o null. */
+  /* QR de vinculación «WFV1|código|nombre|club[|modos]» → {secreto, nombre, club, modos} o null. v9.636: «modos» dice lo
+     que se puede hacer con este móvil: F fichar, H ver mi horario (sin él, F: los QR de antes). */
   function leerVinculacion(texto) {
     var p = String(texto || "").trim().split("|");
     if (p.length < 2 || p[0].trim().toUpperCase() !== PREFIJO_VINCULO) return Promise.resolve(null);
     return leerCodigoVinculacion(p[1]).then(function (sec) {
       if (!sec) return null;
-      return { secreto: sec, nombre: limpio(p[2]), club: limpio(p[3]) };
+      var m = String(p[4] || "").toUpperCase();
+      return { secreto: sec, nombre: limpio(p[2]), club: limpio(p[3]),
+               modos: (m.indexOf("F") >= 0 ? "F" : "") + (m.indexOf("H") >= 0 ? "H" : "") || "F" };
     });
   }
 

@@ -10,7 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="WolFloW">
-<title>WolFloW Fichaje</title>
+<title>WolFloW</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icono-192.png">
 <link rel="apple-touch-icon" href="icono-180.png">
@@ -21,7 +21,7 @@
   <img class="logo" src="logo.png" alt="" width="40" height="40">
   <div class="marca">
     <span class="marca-nombre">WolFloW</span>
-    <span class="marca-sub" data-t="sub">CONTROL LABORAL</span>
+    <span class="marca-sub" id="marca-sub"></span>
   </div>
   <button type="button" id="btn-idioma" class="btn-idioma" aria-label="Idioma / Langue">FR</button>
 </header>
@@ -84,9 +84,56 @@
     <details class="ayuda">
       <summary data-t="fic_mas">Ayuda</summary>
       <p data-t="fic_hora_ayuda"></p>
+      <div id="fic-horario">
+        <p data-t="fic_horario"></p>
+        <button type="button" id="btn-horario" class="btn btn-linea" data-t="btn_horario">VER MI HORARIO</button>
+      </div>
       <p><span data-t="fic_id">ID del móvil:</span> <code id="fic-id"></code></p>
       <button type="button" id="btn-desvincular" class="btn btn-peligro" data-t="btn_desvincular">Desvincular este móvil</button>
     </details>
+  </section>
+
+  <!-- MI HORARIO: el PIN (v9.636) -->
+  <section id="v-pin" class="vista vista-pin" hidden>
+    <h1 id="pin-hola"></h1>
+    <p class="nota-centro apagado" data-t="pin_txt">Teclea tu PIN personal: el de MI CAJÓN, en el club.</p>
+    <div id="pin-puntos" class="puntos" role="status" aria-live="polite"></div>
+    <p id="pin-error" class="error nota-centro" role="alert"></p>
+    <div id="teclas" class="teclas">
+      <button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button>
+      <button type="button" data-n="4">4</button><button type="button" data-n="5">5</button><button type="button" data-n="6">6</button>
+      <button type="button" data-n="7">7</button><button type="button" data-n="8">8</button><button type="button" data-n="9">9</button>
+      <button type="button" data-n="x" class="t-borrar" aria-label="Borrar / Effacer">⌫</button><button type="button" data-n="0">0</button>
+      <button type="button" data-n="ok" class="t-ok" id="pin-ok" data-t="pin_ok">OK</button>
+    </div>
+    <p class="nota nota-centro" data-t="pin_olvido"></p>
+    <details class="ayuda" id="pin-ayuda">
+      <summary data-t="fic_mas">Ayuda</summary>
+      <p data-t="privacidad"></p>
+      <button type="button" id="btn-desvincular2" class="btn btn-peligro" data-t="btn_desvincular">Desvincular este móvil</button>
+    </details>
+  </section>
+
+  <!-- MI HORARIO -->
+  <section id="v-horario" class="vista vista-horario" hidden>
+    <div class="quien"><div><strong id="hor-nombre"></strong><span id="hor-club"></span></div>
+      <button type="button" id="hor-refrescar" class="btn-idioma" data-t="hor_refrescar">ACTUALIZAR</button></div>
+    <div id="hor-prox" class="prox"></div>
+    <div class="pest" role="tablist">
+      <button type="button" id="hor-t-sem" role="tab" data-t="hor_semana">Semana</button>
+      <button type="button" id="hor-t-mes" role="tab" data-t="hor_mes">Mes</button>
+    </div>
+    <div class="navega"><button type="button" id="hor-menos" aria-label="Anterior / Précédent">‹</button>
+      <strong id="hor-titulo"></strong>
+      <button type="button" id="hor-mas" aria-label="Siguiente / Suivant">›</button></div>
+    <div id="hor-sem" class="dias"></div>
+    <div id="hor-mes" hidden>
+      <div id="hor-rejilla" class="mes"></div>
+      <p id="hor-detalle" class="detalle" role="status" aria-live="polite"></p>
+      <div id="hor-cuenta" class="cuenta"></div>
+    </div>
+    <p id="hor-act" class="act"></p>
+    <button type="button" id="hor-cerrar" class="btn btn-texto" data-t="hor_cerrar">CERRAR MI HORARIO</button>
   </section>
 
   <!-- No se puede seguir -->
@@ -96,11 +143,17 @@
   </section>
 </main>
 
+<nav id="barra-modos" class="modos" hidden>
+  <button type="button" id="modo-f" data-t="modo_fichar">FICHAR</button>
+  <button type="button" id="modo-h" data-t="modo_horario">MI HORARIO</button>
+</nav>
+
 <footer class="pie"><span data-t="pie">WolFloW Management Software</span> · v<span id="version"></span></footer>
 <div id="aviso" class="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="qrcode.js"></script>
 <script src="wfcl.js"></script>
+<script src="wfhm.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

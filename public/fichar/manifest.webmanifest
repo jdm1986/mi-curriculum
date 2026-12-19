@@ -1,7 +1,7 @@
 {
-  "name": "WolFloW Fichaje",
+  "name": "WolFloW",
   "short_name": "WolFloW",
-  "description": "Control Laboral / Contrôle du temps de travail",
+  "description": "Fichar y ver mi horario / Pointer et voir mon planning",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -105,9 +105,84 @@ form .btn { margin-top: 6px; }
 .ayuda p { margin-bottom: 10px; }
 code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--tinta); }
 
+/* MI HORARIO (v9.636). Los colores del cuadrante de WolFloW: mañana en blanco, tarde en verde, festivo en amarillo. */
+.apagado { color: var(--apagado); }
+.modos { position: sticky; bottom: 0; max-width: 440px; width: 100%; margin: 14px auto 0; display: grid;
+  grid-template-columns: 1fr 1fr; gap: 6px; background: var(--panel); border: 1px solid var(--linea); border-radius: 16px;
+  padding: 6px; box-shadow: 0 14px 0 var(--fondo); }
+.modos button { min-height: 48px; border: 0; border-radius: 11px; background: transparent; color: var(--apagado);
+  font-family: inherit; font-size: .95rem; font-weight: 800; letter-spacing: .04em; cursor: pointer; }
+.modos button[aria-current="true"] { background: var(--oro); color: #111; }
+
+.vista-pin { align-items: stretch; text-align: center; gap: 12px; }
+.puntos { display: flex; justify-content: center; gap: 12px; min-height: 18px; }
+.puntos i { width: 15px; height: 15px; border-radius: 50%; background: var(--oro); }
+.puntos i.no { background: transparent; border: 2px solid var(--linea); }
+.teclas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: min(100%, 300px); margin: 0 auto; }
+.teclas button { min-height: 62px; border: 0; border-radius: 16px; background: var(--panel2); color: var(--tinta);
+  font-family: inherit; font-size: 1.5rem; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+.teclas button:active { background: var(--linea); }
+.teclas .t-ok { background: var(--oro); color: #111; font-size: 1.1rem; font-weight: 800; }
+.teclas .t-borrar { color: var(--apagado); }
+.teclas button:disabled { opacity: .45; }
+
+.vista-horario { gap: 12px; font-variant-numeric: tabular-nums; }
+.quien { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.quien strong { display: block; font-size: 1.2rem; line-height: 1.2; }
+.quien span { color: var(--apagado); font-size: .86rem; }
+.prox { background: var(--oro); color: #16130a; border-radius: 18px; padding: 14px 16px; }
+.prox small { display: block; font-weight: 800; font-size: .78rem; }
+.prox b { display: block; font-size: 1.9rem; line-height: 1.15; letter-spacing: -.02em; margin-top: 2px; }
+.prox b.largo { font-size: 1.35rem; }
+.prox span { font-weight: 600; font-size: .95rem; }
+.prox.sin { background: var(--panel); color: var(--apagado); }
+.pest { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--panel); border-radius: 12px; padding: 4px; }
+.pest button { min-height: 42px; border: 0; border-radius: 9px; background: transparent; color: var(--apagado);
+  font-family: inherit; font-size: .95rem; font-weight: 700; cursor: pointer; }
+.pest button[aria-selected="true"] { background: var(--panel2); color: var(--tinta); }
+.navega { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.navega strong { text-align: center; font-size: 1rem; }
+.navega button { width: 46px; height: 42px; border: 0; border-radius: 11px; background: var(--panel); color: var(--tinta);
+  font-family: inherit; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.navega button:disabled { opacity: .3; }
+.dias { display: grid; gap: 6px; }
+.dia { display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: center; gap: 10px; }
+.dia > span:first-child { font-weight: 700; font-size: .86rem; color: var(--apagado); }
+.dia.hoy > span:first-child { color: var(--oro); }
+.t { border-radius: 10px; padding: 9px 13px; font-weight: 800; background: #fff; color: #111827; }
+.t small { font-weight: 700; opacity: .75; }
+.c-tar { background: #CFF3E1; color: #064E3B; }
+.c-L, .c-P, .c-x { background: #23262D; color: var(--apagado); font-weight: 600; }
+.c-F, .c-W { background: #FFE97A; color: #5b4700; }
+.c-V { background: #DCE8FB; color: #1E3A8A; }
+.c-AP { background: #EDE9FE; color: #4C1D95; }
+.c-A { background: #ECEDF1; color: #4B5563; }
+.mes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.mes em { font-style: normal; text-align: center; font-size: .74rem; font-weight: 700; color: var(--apagado); }
+.mes button { border: 0; border-radius: 8px; min-height: 54px; padding: 4px 0 2px; text-align: center; font-family: inherit;
+  font-size: .72rem; line-height: 1.25; font-weight: 700; background: #fff; color: #111827; cursor: pointer; }
+.mes button b { display: block; font-size: .72rem; opacity: .7; }
+.mes .c-tar { background: #CFF3E1; color: #064E3B; }
+.mes .c-L, .mes .c-P, .mes .c-x { background: #23262D; color: var(--apagado); }
+.mes .c-F, .mes .c-W { background: #FFE97A; color: #5b4700; }
+.mes .c-V { background: #DCE8FB; color: #1E3A8A; }
+.mes .c-AP { background: #EDE9FE; color: #4C1D95; }
+.mes .c-A { background: #ECEDF1; color: #4B5563; }
+.mes .hoy { outline: 2px solid var(--oro); outline-offset: 1px; }
+.mes .sel { box-shadow: inset 0 0 0 2px #111827; }
+.detalle { min-height: 1.5em; margin-top: 10px; text-align: center; font-weight: 700; }
+.cuenta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; text-align: center; }
+.cuenta div { background: var(--panel); border-radius: 12px; padding: 9px 4px; }
+.cuenta b { display: block; font-size: 1.25rem; line-height: 1.15; }
+.cuenta span { font-size: .8rem; color: var(--apagado); }
+.act { text-align: center; font-size: .82rem; color: var(--apagado); }
+.act.ojo { color: var(--oro); font-weight: 700; }
+.modos button:focus-visible, .teclas button:focus-visible, .pest button:focus-visible, .navega button:focus-visible,
+.mes button:focus-visible { outline: 2px solid var(--oro); outline-offset: 2px; }
+
 .pie { text-align: center; color: #5d636b; font-size: .72rem; margin-top: 18px; }
 .toast {
-  position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 18px); transform: translateX(-50%);
+  position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 104px); transform: translateX(-50%);
   max-width: min(92vw, 420px); background: var(--panel2); border: 1px solid var(--oro); color: var(--tinta);
   border-radius: 12px; padding: 12px 16px; font-weight: 600; box-shadow: 0 8px 24px rgba(0, 0, 0, .45);
 }
