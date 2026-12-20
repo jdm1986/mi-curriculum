@@ -7,7 +7,7 @@
    último que cargó, cerrado. FICHAR no usa internet; MI HORARIO solo habla con el servicio de horarios. Núcleo: wfcl.js. */
 (function () {
   "use strict";
-  var VERSION = "1.1.0";
+  var VERSION = "1.1.1";
   var W = window.WFCL;
 
   var T = {
@@ -722,7 +722,7 @@
   function pintarHorario() {
     if (!abierto) return;
     var r = abierto.r, p = r.p;
-    $("hor-nombre").textContent = p.n || movil.nombre || "";
+    $("hor-nombre").textContent = movil.nombre || p.n || "";   // el del QR lleva las iniciales (v9.645)
     $("hor-club").textContent = p.c || movil.club || "";
     pintarProximo(p);
     $("hor-t-sem").setAttribute("aria-selected", vista === "sem" ? "true" : "false");
