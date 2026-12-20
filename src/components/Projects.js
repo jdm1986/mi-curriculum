@@ -51,7 +51,7 @@ function Projects() {
   const [openDetails, setOpenDetails] = useState({
     fitnesspark: false,
     fitnessparkProject1: false,
-    fitnessparkProject2: false,
+    woflux: false,
     fitnessparkProject3: false,
     gestionatuscv: false,
     jesusdiazmartincv: false,
@@ -111,6 +111,45 @@ function Projects() {
 
       <ul className="project-list">
 
+      {/* Programa propio */}
+        <li>
+          <span onClick={() => toggleDetails('woflux')} className="details-toggle">
+            WoFlux · Programa propio de gestión de clubes {openDetails.woflux ? <FaCaretUp /> : <FaCaretDown />}
+          </span>
+
+          {openDetails.woflux && (
+            <div className="project-details">
+              <p>
+                Diseñé y desarrollé por mi cuenta WoFlux, un programa propio de gestión integral de clubes. Hoy funciona en 8 clubes. Está hecho en Python + Tkinter y centraliza toda la operativa diaria del club: revisión de altas, gestión de bajas con flujo de retención, suspensiones, potenciales, llamadas comerciales, ventas de productos, préstamos, taquillas, incidencias, mapas interactivos y agenda staff. Más de 30 módulos interconectados que sustituyen Excel y procesos manuales.
+              </p>
+              <p>
+                Implementé una arquitectura cliente-servidor multi-PC sobre PostgreSQL con sincronización bidireccional en tiempo real (live polling cada 5 segundos), de forma que el equipo manager y la recepción del club trabajan sobre el mismo estado compartido sin colisiones. Todos los recursos (fotos, reportes, BLOBs) viven en la base de datos eliminando dependencias de carpetas locales, y los backups automáticos con pg_dump + copia incremental a OneDrive garantizan continuidad operativa.
+              </p>
+              <p>
+                Desarrollé algoritmos propios de cálculo dinámico de objetivos: reparto adaptativo de llamadas entre comerciales proporcional a sus horas de contrato, con ponderación por día de la semana (jornada completa, media jornada sabatina, descanso) y recálculo automático según el pendiente del mes. El sistema de comisiones por tipo de retención y los rankings de oro/plata/bronce funcionan como motor de motivación del equipo, visibles en el dashboard de cabecera del menú principal.
+              </p>
+              <p>
+                Construí un panel de KPIs en tiempo real con métricas avanzadas (embudo operativo, cohortes mensuales, análisis de retención por censura por la derecha, tasa de conversión, % derivación a recobro), integraciones nativas con Outlook (HTML + inline), WhatsApp y Excel, y un sistema de control de accesos por PIN para acciones sensibles. UX cuidada con modo oscuro, modales custom, tooltips contextuales y feedback inmediato.
+              </p>
+              <p>
+                <strong>Stack técnico:</strong> Python 3, Tkinter, PostgreSQL, pandas, PIL/Pillow para visualizaciones, win32com para integración Outlook, pg_dump para backups, threading para tareas en background. Empaquetado con PyInstaller para distribución como ejecutable Windows nativo.
+              </p>
+
+              <ul className="project-highlights">
+                <li>✓ 30+ módulos funcionales en producción</li>
+                <li>✓ 2 PCs sincronizados en tiempo real (&lt;5 s de latencia)</li>
+                <li>✓ 100 % de la operativa diaria del club centralizada</li>
+                <li>✓ 0 dependencias de archivos locales — todo persistido en PostgreSQL</li>
+                <li>✓ Backups automáticos + redundancia en OneDrive</li>
+              </ul>
+
+              <div className="project-images">
+                <img src={automatismosResamania} alt="WoFlux, programa propio de gestión de clubes" loading="lazy" />
+              </div>
+            </div>
+          )}
+        </li>
+
       {/* Proyecto más reciente: FitnessPark */}
         <li>
                   <span onClick={() => toggleDetails('fitnesspark')} className="details-toggle">
@@ -166,43 +205,6 @@ function Projects() {
                           )}
                         </li>
                         <li>
-                          <span onClick={() => toggleDetails('fitnessparkProject2')} className="details-toggle">
-                            Software de Gestión Propio {openDetails.fitnessparkProject2 ? <FaCaretUp /> : <FaCaretDown />}
-                          </span>
-
-                          {openDetails.fitnessparkProject2 && (
-                            <div className="sub-project-details">
-                              <p>
-                                Diseñé y desarrollé desde cero un sistema integral de gestión interno para Fitness Park (Python + Tkinter) que centraliza toda la operativa diaria del club: revisión de altas, gestión de bajas con flujo de retención, suspensiones, potenciales, llamadas comerciales, ventas de productos, préstamos, taquillas, incidencias, mapas interactivos y agenda staff. Más de 30 módulos interconectados que sustituyen Excel y procesos manuales.
-                              </p>
-                              <p>
-                                Implementé una arquitectura cliente-servidor multi-PC sobre PostgreSQL con sincronización bidireccional en tiempo real (live polling cada 5 segundos), de forma que el equipo manager y la recepción del club trabajan sobre el mismo estado compartido sin colisiones. Todos los recursos (fotos, reportes, BLOBs) viven en la base de datos eliminando dependencias de carpetas locales, y los backups automáticos con pg_dump + copia incremental a OneDrive garantizan continuidad operativa.
-                              </p>
-                              <p>
-                                Desarrollé algoritmos propios de cálculo dinámico de objetivos: reparto adaptativo de llamadas entre comerciales proporcional a sus horas de contrato, con ponderación por día de la semana (jornada completa, media jornada sabatina, descanso) y recálculo automático según el pendiente del mes. El sistema de comisiones por tipo de retención y los rankings de oro/plata/bronce funcionan como motor de motivación del equipo, visibles en el dashboard de cabecera del menú principal.
-                              </p>
-                              <p>
-                                Construí un panel de KPIs en tiempo real con métricas avanzadas (embudo operativo, cohortes mensuales, análisis de retención por censura por la derecha, tasa de conversión, % derivación a recobro), integraciones nativas con Outlook (HTML + inline), WhatsApp y Excel, y un sistema de control de accesos por PIN para acciones sensibles. UX cuidada con modo oscuro, modales custom, tooltips contextuales y feedback inmediato.
-                              </p>
-                              <p>
-                                <strong>Stack técnico:</strong> Python 3, Tkinter, PostgreSQL, pandas, PIL/Pillow para visualizaciones, win32com para integración Outlook, pg_dump para backups, threading para tareas en background. Empaquetado con PyInstaller para distribución como ejecutable Windows nativo.
-                              </p>
-
-                              <ul className="project-highlights">
-                                <li>✓ 30+ módulos funcionales en producción</li>
-                                <li>✓ 2 PCs sincronizados en tiempo real (&lt;5 s de latencia)</li>
-                                <li>✓ 100 % de la operativa diaria del club centralizada</li>
-                                <li>✓ 0 dependencias de archivos locales — todo persistido en PostgreSQL</li>
-                                <li>✓ Backups automáticos + redundancia en OneDrive</li>
-                              </ul>
-
-                              <div className="project-images">
-                                <img src={automatismosResamania} alt="Software de Gestión Propio Fitness Park" loading="lazy" />
-                              </div>
-                            </div>
-                          )}
-                        </li>
-                        <li>
                           <span onClick={() => toggleDetails('fitnessparkProject3')} className="details-toggle">
                             Sistema de Gestión de Limpieza · Zoning & Checking {openDetails.fitnessparkProject3 ? <FaCaretUp /> : <FaCaretDown />}
                           </span>
@@ -213,7 +215,7 @@ function Projects() {
                                 Diseño e implementación de un sistema digital propio para la coordinación del equipo de limpieza del club, eliminando por completo el uso de papel y resolviendo los problemas de coordinación entre turnos. El sistema se compone de dos herramientas:
                               </p>
                               <p>
-                                <strong>1. Protocolo interactivo de limpieza</strong> (HTML autocontenido): documento de referencia completo con los mínimos indispensables por turno, el sistema de zoning semanal por zonas del club y guía de onboarding para sustituciones, con identidad visual Fitness Park.
+                                <strong>1. Protocolo interactivo de limpieza</strong> (HTML autocontenido): documento de referencia completo con los mínimos indispensables por turno, el sistema de zoning semanal por zonas del club y guía de onboarding para sustituciones.
                               </p>
                               <p>
                                 <strong>2. App de checking de turno</strong> (PWA accesible desde móvil): aplicación web instalada como acceso directo en los teléfonos del equipo de limpieza. Detecta automáticamente el turno (mañana/tarde) y el día del ciclo de zoning según el día de la semana. Permite marcar tareas completadas, bloquea modificaciones en días que no corresponden, incluye un modo EXTRA para registrar tareas pendientes de otros días, y genera automáticamente un parte de turno estructurado que se envía al grupo de WhatsApp del equipo con un solo tap — indicando explícitamente qué ha quedado completado y qué permanece pendiente.
