@@ -7,7 +7,7 @@
    último que cargó, cerrado. FICHAR no usa internet; MI HORARIO solo habla con el servicio de horarios. Núcleo: wfcl.js. */
 (function () {
   "use strict";
-  var VERSION = "1.1.2";
+  var VERSION = "1.1.3";
   var W = window.WFCL;
 
   var T = {
@@ -68,12 +68,12 @@
       hor_sin_red: "Sin conexión. Comprueba que el móvil tiene internet y vuelve a intentarlo.",
       hor_sin_red_corto: "Sin conexión: ves lo último que cargaste.",
       hor_fallo: "No se pudo abrir tu horario. Vuelve a intentarlo.",
-      hor_al_dia: "Horario al día.",
+      hor_al_dia: "Esto es lo último que envió el club, {f}. Un cambio en el cuadrante tarda unos minutos en llegar.",
       hor_refrescar: "ACTUALIZAR",
       hor_semana: "Semana",
       hor_mes: "Mes",
       hor_cerrar: "CERRAR MI HORARIO",
-      hor_act: "Al día: {f}. Manda el cuadrante del club.",
+      hor_act: "Enviado por el club {f}. Manda el cuadrante del club.",
       hor_act_sin: "Sin conexión. Lo último que cargaste: {f}.",
       hoy_a_las: "hoy a las {h}",
       el_a_las: "el {d} a las {h}",
@@ -147,12 +147,12 @@
       hor_sin_red: "Pas de connexion. Vérifiez que le téléphone a internet et réessayez.",
       hor_sin_red_corto: "Pas de connexion : vous voyez le dernier planning chargé.",
       hor_fallo: "Impossible d'ouvrir votre planning. Réessayez.",
-      hor_al_dia: "Planning à jour.",
+      hor_al_dia: "Voici le dernier planning envoyé par le club, {f}. Un changement met quelques minutes à arriver.",
       hor_refrescar: "ACTUALISER",
       hor_semana: "Semaine",
       hor_mes: "Mois",
       hor_cerrar: "FERMER MON PLANNING",
-      hor_act: "À jour : {f}. Le planning du club fait foi.",
+      hor_act: "Envoyé par le club {f}. Le planning du club fait foi.",
       hor_act_sin: "Pas de connexion. Dernier chargement : {f}.",
       hoy_a_las: "aujourd'hui à {h}",
       el_a_las: "le {d} à {h}",
@@ -634,7 +634,7 @@
       esta.r = r;
       esta.ts = Date.now();
       if (!$("v-horario").hidden) pintarHorario();
-      if (avisar) aviso(t(r.red ? "hor_al_dia" : "hor_sin_red_corto"));
+      if (avisar) aviso(r.red ? t("hor_al_dia").replace("{f}", fechaHora(r.visto)) : t("hor_sin_red_corto"));
     }).catch(function () { esta.ocupado = false; });
   }
 
