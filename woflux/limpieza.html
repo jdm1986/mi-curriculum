@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Protocolo de limpieza · WoFlux</title>
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<style>
+:root{--amarillo:#ffc914;--amarillo-2:#f2b200;--tinta:#15161d;--tinta-2:#4c5160;--papel:#fff;--gris:#eceef2;--linea:#cfd3dc;--panel:#171c27;--panel-2:#222938;--claro:#eef1f7;--claro-2:#a3adc2;--f:"Archivo","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.55 var(--f)}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2,h3{font-stretch:115%;font-weight:800;letter-spacing:-.012em;line-height:1.12;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px;border-radius:4px}
+.ancho{max-width:1120px;margin:0 auto;padding-inline:20px}
+.barra{position:sticky;top:0;z-index:5;background:var(--tinta);color:#fff}
+.barra .ancho{display:flex;align-items:center;gap:20px;padding-block:10px;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:115%;font-size:18px;margin-right:auto}
+.marca img{width:38px;height:38px}
+.barra nav{display:flex;gap:18px;flex-wrap:wrap}
+.barra nav a{text-decoration:none;font-size:15px;color:#d4d8e2}
+.barra nav a:hover{color:var(--amarillo)}
+.parte{background:var(--amarillo);color:var(--tinta);text-decoration:none;font-weight:800;border-radius:8px;padding:9px 16px}
+
+.portada{background:var(--amarillo)}
+.portada .ancho{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;padding-block:52px 58px}
+h1{font-size:clamp(34px,5vw,58px);font-weight:900;line-height:1.02}
+.entrada{font-size:19px;margin-top:18px;max-width:34em}
+.hoy{background:var(--panel);color:var(--claro);border-radius:14px;overflow:hidden}
+.hoy .tira{height:12px;background:var(--zc)}
+.hoy .dentro{padding:20px 22px 22px}
+.hoy p{color:var(--claro-2)}
+.hoy h2{font-size:27px;margin-block:4px 12px}
+.hoy ul{padding-left:20px;display:grid;gap:5px;font-size:16px}
+.hoy .parte{display:inline-block;margin-top:18px}
+
+section.s{padding-block:64px 8px}
+section.s > .ancho > h2{font-size:clamp(27px,3.4vw,40px)}
+.sub{font-size:18px;color:var(--tinta-2);margin-top:10px;max-width:38em}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:30px}
+.tres div{border-top:5px solid var(--amarillo-2);padding-top:14px}
+.tres h3{font-size:22px}
+.tres p{margin-top:6px;color:#2b2f3a}
+
+.mapa{margin-top:28px;display:grid;grid-template-columns:1fr 290px;gap:26px;align-items:start}
+.plano{border-radius:12px;overflow:auto;background:var(--panel)}
+.plano.foto{background:#fff;border:1px solid var(--linea)}
+.plano svg,.plano img{display:block;width:100%;min-width:560px;height:auto}
+.leyenda{display:grid;gap:2px;list-style:none;padding:0}
+.leyenda li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--linea)}
+.leyenda i{flex:none;width:28px;height:28px;border-radius:7px;background:var(--zc);color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center;font-size:15px}
+.leyenda b{display:block;line-height:1.3}
+.leyenda span span{color:var(--tinta-2);font-size:14.5px}
+
+.rueda{overflow-x:auto;margin-top:28px}
+.rueda table{border-collapse:separate;border-spacing:5px;width:100%;min-width:640px;font-variant-numeric:tabular-nums}
+.rueda th{font-size:14.5px;font-weight:600;color:var(--tinta-2);padding:4px}
+.rueda th:first-child{text-align:left;white-space:nowrap}
+.rueda td{background:var(--zc);color:#fff;text-align:center;font-weight:800;border-radius:7px;padding:10px 4px}
+.rueda tr.ahora th{color:var(--tinta);font-weight:800}
+.rueda td.hoyes{outline:4px solid var(--tinta);outline-offset:-1px}
+.pista{font-size:15px;color:var(--tinta-2);margin-top:10px;max-width:46em}
+
+.turnos{display:inline-flex;background:var(--gris);border-radius:10px;padding:5px;margin-top:24px}
+.turnos button{border:0;background:transparent;font:700 16px var(--f);color:var(--tinta-2);border-radius:7px;padding:10px 22px;cursor:pointer}
+.turnos [aria-pressed=true]{background:var(--tinta);color:#fff}
+.ojo{margin-top:18px;background:#fff6d6;border:1px solid var(--amarillo-2);border-radius:10px;padding:13px 18px}
+.minimos{list-style:none;padding:0;margin-top:20px;columns:2;column-gap:26px}
+.minimos > li{break-inside:avoid;border-top:2px solid var(--tinta);padding-block:13px 22px;display:grid;grid-template-columns:36px 1fr}
+.minimos .num{font-weight:900;font-stretch:115%;font-size:22px;line-height:1.1}
+.minimos h3{font-size:19px}
+.minimos .n{color:var(--tinta-2);font-size:15px;margin-top:2px}
+.minimos ul,.zonas ul{padding-left:18px;margin-top:7px;display:grid;gap:4px;font-size:16px;line-height:1.45}
+.minimos small{display:block;color:var(--tinta-2);font-size:14.5px}
+
+.zonas{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:28px}
+.zonas > div{background:var(--gris);border-radius:12px;overflow:hidden}
+.zonas .t{background:var(--zc);color:#fff;padding:12px 18px;font-weight:800;font-stretch:108%;font-size:18px;line-height:1.25}
+.zonas .c{padding:12px 18px 18px}
+.zonas .c p{font-size:15px;color:var(--tinta-2)}
+
+.oscuro{background:var(--tinta);color:#fff;margin-top:72px;padding-block:64px}
+.oscuro h2{font-size:clamp(27px,3.4vw,40px)}
+.oscuro .sub{color:#d4d8e2}
+.pasos{counter-reset:p;list-style:none;padding:0;margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:30px}
+.pasos li{counter-increment:p}
+.pasos li::before{content:counter(p);display:block;font-weight:900;font-stretch:115%;font-size:34px;line-height:1;color:var(--amarillo)}
+.pasos h3{font-size:19px;margin-top:8px}
+.pasos p{margin-top:5px;color:#d4d8e2;font-size:16px}
+.oscuro .parte{display:inline-block;margin-top:30px;font-size:18px;padding:13px 22px}
+footer{background:var(--tinta);color:#b9bfcc;font-size:14.5px;padding-block:20px;border-top:1px solid #343846}
+@media (max-width:860px){
+  .portada .ancho,.mapa,.tres{grid-template-columns:1fr}
+  .minimos{columns:1}
+  .barra nav{order:3;width:100%;gap:14px}
+}
+@media print{
+  .barra,.turnos,.oscuro .parte,.hoy{display:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:12px}.portada .ancho{display:block;padding-block:18px}section.s{padding-block:18px 0}
+  .minimos{display:block!important}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="barra"><div class="ancho">
+  <div class="marca"><img src="img/logo.webp" alt="WoFlux">Protocolo de limpieza</div>
+  <nav aria-label="Apartados"><a href="#plano">Plano</a><a href="#rotacion">Qué zona toca</a><a href="#minimos">Mínimos</a><a href="#zoning">Zoning</a><a href="#sustituciones">Sustituciones</a></nav>
+  <a class="parte" data-parte href="parte.html">Parte de turno</a>
+</div></div>
+
+<section class="portada"><div class="ancho">
+  <div><h1>Protocolo de limpieza<span id="club"></span></h1>
+    <p class="entrada">Todo el trabajo se apoya en tres cosas: unos <b>mínimos</b> que se hacen en cada turno, el <b>zoning</b>, que limpia a fondo una zona distinta cada día, y el <b>parte</b>, que cuenta a la compañera cómo queda todo.</p></div>
+  <div class="hoy" id="hoy"><div class="tira"></div><div class="dentro"><p id="h-dia"></p><h2 id="h-zona"></h2><ul id="h-tareas"></ul><a class="parte" data-parte href="parte.html">Rellenar el parte de hoy</a></div></div>
+</div></section>
+
+<section class="s"><div class="ancho">
+  <h2>Sistema MZP: mínimos, zoning y parte</h2>
+  <div class="tres">
+    <div><h3>Mínimos</h3><p>Lo que el socio ve nada más entrar. Se hace en todos los turnos, sin excepción y en el mismo orden.</p></div>
+    <div><h3>Zoning</h3><p>Con el tiempo que queda, limpieza a fondo de una sola zona. Al acabar la semana, el club entero ha pasado por ella.</p></div>
+    <div><h3>Parte</h3><p>Cada turno se cierra enviando el parte al grupo. Sin parte, el turno no está cerrado.</p></div>
+  </div>
+</div></section>
+
+<section class="s" id="plano"><div class="ancho">
+  <h2>El club, por zonas</h2><p class="sub" id="plano-sub"></p>
+  <div class="mapa"><div class="plano" id="mapa"></div><ul class="leyenda" id="leyenda"></ul></div>
+</div></section>
+
+<section class="s" id="rotacion"><div class="ancho">
+  <h2>Qué zona toca cada día</h2><p class="sub">Rota sola. Cada semana empieza una zona más adelante, así que a nadie le toca siempre la misma.</p>
+  <div class="rueda"><table id="rueda"></table></div><p class="pista" id="rueda-pie"></p>
+</div></section>
+
+<section class="s" id="minimos"><div class="ancho">
+  <h2>Los mínimos de cada turno</h2><p class="sub">En este orden. Si un día no da tiempo a todo, se apunta en el parte lo que queda pendiente.</p>
+  <div class="turnos" role="group" aria-label="Turno"><button type="button" data-t="M">Mañana</button><button type="button" data-t="T">Tarde</button></div>
+  <p class="ojo" id="ojo"></p><ol class="minimos" id="lista"></ol>
+</div></section>
+
+<section class="s" id="zoning"><div class="ancho">
+  <h2>Zoning: qué se hace en cada zona</h2><p class="sub">Limpieza a fondo, con el tiempo que sobre después de los mínimos.</p>
+  <div class="zonas" id="zonas"></div>
+</div></section>
+
+<section class="oscuro" id="sustituciones"><div class="ancho">
+  <h2>Si vienes a hacer una sustitución</h2><p class="sub">Lo imprescindible para empezar a trabajar desde el primer día.</p>
+  <ol class="pasos">
+    <li><h3>Da una vuelta</h3><p>Antes de coger ningún producto, recorre el club entero: suelo, dispensadores y vestuarios.</p></li>
+    <li><h3>Haz los mínimos</h3><p>Los de tu turno, de arriba abajo. Son lo primero, vayas como vayas de tiempo.</p></li>
+    <li><h3>Mira qué zona toca</h3><p>Arriba del todo sale la de hoy. En el plano ves dónde está.</p></li>
+    <li><h3>Envía el parte</h3><p>Marca lo hecho y envíalo al grupo. Lo que no hayas podido hacer, déjalo como pendiente: es mejor que callarlo.</p></li>
+  </ol>
+  <p class="sub" id="dudas"></p>
+  <a class="parte" data-parte href="parte.html">Abrir el parte de turno</a>
+</div></section>
+<footer><div class="ancho">WoFlux · Protocolo a medida con el sistema MZP</div></footer>
+
+<script src="js/zoning.js"></script>
+<script>
+ZONING.cargar(function (C) {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); }, hoy = new Date(), n = C.zonas.length, ZH = ZONING.zona(C, hoy);
+  function nodo(tag, cl, txt) { var e = document.createElement(tag); if (cl) e.className = cl; if (txt !== undefined) e.textContent = txt; return e; }
+  function color(i) { return i < 0 ? C.domingo.color : C.zonas[i].color; }
+  function nombre(i) { return i < 0 ? C.domingo.nombre : "Zona " + (i + 1) + " · " + C.zonas[i].nombre; }
+  function lista(ul, ts) { ul.textContent = ""; ts.forEach(function (t) { var li = nodo("li", "", typeof t === "string" ? t : t.t); if (t.nota) li.appendChild(nodo("small", "", t.nota)); ul.appendChild(li); }); }
+  document.title = "Protocolo de limpieza · " + C.club;
+  $("club").textContent = " de " + C.club;
+  document.querySelectorAll("[data-parte]").forEach(function (a) { a.href = "parte.html" + location.search; });
+
+  // Hoy
+  var d = hoy.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
+  $("hoy").style.setProperty("--zc", color(ZH));
+  $("h-dia").textContent = "Hoy, " + d + ", toca";
+  $("h-zona").textContent = nombre(ZH);
+  lista($("h-tareas"), ZONING.tareas(C, ZH));
+
+  // Plano
+  var P = $("mapa"), img = C.mapa;
+  if (img) {
+    var im = nodo("img"); im.src = img.img; im.width = img.ancho; im.height = img.alto; im.alt = "Plano del club con las zonas numeradas"; P.classList.add("foto"); P.appendChild(im);
+  } else {
+    var g = '<svg viewBox="0 0 960 380" width="960" height="380" role="img" aria-label="Plano del club con las zonas numeradas" font-family="Archivo,Segoe UI,sans-serif">';
+    (C.resto || []).forEach(function (r) { g += '<rect x="' + r[0] + '" y="' + r[1] + '" width="' + r[2] + '" height="' + r[3] + '" rx="8" fill="#222938"/><text x="' + (r[0] + 14) + '" y="' + (r[1] + 26) + '" fill="#a3adc2" font-size="15">' + r[4] + "</text>"; });
+    C.zonas.forEach(function (z, i) {
+      var p = z.plano; if (!p) return;
+      g += '<rect x="' + p[0] + '" y="' + p[1] + '" width="' + p[2] + '" height="' + p[3] + '" rx="8" fill="' + z.color + '"' + (i === ZH ? ' stroke="#fff" stroke-width="4"' : "") + '/><text x="' + (p[0] + p[2] / 2) + '" y="' + (p[1] + p[3] / 2 + 8) + '" fill="#fff" font-size="54" font-weight="900" text-anchor="middle">' + (i + 1) + '</text><text x="' + (p[0] + p[2] / 2) + '" y="' + (p[1] + p[3] / 2 + 36) + '" fill="#fff" font-size="14.5" font-weight="600" text-anchor="middle">' + z.nombre + "</text>";
+    });
+    P.innerHTML = g + "</svg>";
+  }
+  $("plano-sub").textContent = n + " zonas, cada una con su número y su color. El domingo se queda para: " + C.domingo.nombre.toLowerCase() + ".";
+  for (var i = 0; i <= n; i++) {
+    var k = i === n ? -1 : i, li = nodo("li"), ic = nodo("i", "", k < 0 ? "D" : String(k + 1)), s = nodo("span");
+    ic.style.setProperty("--zc", color(k)); s.appendChild(nodo("b", "", k < 0 ? C.domingo.nombre : C.zonas[k].nombre));
+    s.appendChild(nodo("span", "", k < 0 ? "Todos los domingos" : (C.zonas[k].espejos ? "Con espejos" : "Sin espejos") + " · suelo " + (C.zonas[k].suelo === "claro" ? "claro" : "de caucho")));
+    li.appendChild(ic); li.appendChild(s); $("leyenda").appendChild(li);
+  }
+
+  // Rotación
+  var t = $("rueda"), cab = nodo("tr"), sem = ZONING.semana(C, hoy), dias = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+  cab.appendChild(nodo("th", "", "")); dias.forEach(function (x) { cab.appendChild(nodo("th", "", x)); }); t.appendChild(cab);
+  for (var w = 0; w < n; w++) {
+    var tr = nodo("tr", w === sem ? "ahora" : ""); tr.appendChild(nodo("th", "", w === sem ? "Esta semana" : "Semana " + (w + 1)));
+    for (var j = 0; j < 7; j++) {
+      var z = j === 6 ? -1 : (j + w) % n, td = nodo("td", w === sem && (hoy.getDay() + 6) % 7 === j ? "hoyes" : "", z < 0 ? "D" : String(z + 1));
+      td.style.setProperty("--zc", color(z)); td.title = nombre(z); tr.appendChild(td);
+    }
+    t.appendChild(tr);
+  }
+  $("rueda-pie").textContent = "La casilla con borde es la de hoy. A las " + n + " semanas vuelve a empezar." + (C.juntas ? " El " + dias[(C.juntas.dia + 6) % 7].toLowerCase() + " coinciden dos personas: se aprovecha para una limpieza más profunda de esa zona." : "");
+
+  // Mínimos
+  function turno(k) {
+    var T = C.turnos[k], ol = $("lista"); ol.textContent = "";
+    document.querySelectorAll(".turnos button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.t === k); });
+    $("ojo").innerHTML = (T.horas ? "<b>De " + T.horas + ".</b> " : "") + T.aviso;
+    T.minimos.forEach(function (m, i) {
+      var li = nodo("li"), c = nodo("div"), ul = nodo("ul"); li.appendChild(nodo("span", "num", String(i + 1)));
+      c.appendChild(nodo("h3", "", m.titulo)); if (m.nota) c.appendChild(nodo("p", "n", m.nota)); lista(ul, m.tareas); c.appendChild(ul); li.appendChild(c); ol.appendChild(li);
+    });
+  }
+  document.querySelectorAll(".turnos button").forEach(function (b) { b.onclick = function () { turno(b.dataset.t); }; });
+  turno(hoy.getHours() >= 14 ? "T" : "M");
+
+  // Zoning
+  for (i = 0; i <= n; i++) {
+    k = i === n ? -1 : i; var caja = nodo("div"), c2 = nodo("div", "c"), u2 = nodo("ul"); caja.style.setProperty("--zc", color(k));
+    caja.appendChild(nodo("div", "t", nombre(k))); lista(u2, ZONING.tareas(C, k)); c2.appendChild(u2);
+    if (k >= 0 && C.zonas[k].pista) c2.appendChild(nodo("p", "", C.zonas[k].pista)); caja.appendChild(c2); $("zonas").appendChild(caja);
+  }
+  var du = $("dudas"); du.textContent = "¿Dudas con un producto? Pregunta a " + C.limpieza + ", que es quien te forma. Para lo demás, el WhatsApp del club: ";
+  var a = nodo("a", "", C.movil); a.href = "https://wa.me/" + C.movil.replace(/\D/g, ""); du.appendChild(a);
+});
+</script>
+</body>
+</html>

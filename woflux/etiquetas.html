@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etiquetas de tienda · WoFlux</title>
+<meta name="description" content="Etiquetas de precio para la tienda, con tu logo y tus colores, listas para imprimir en A4.">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<link rel="stylesheet" href="css/herramienta.css">
+<style>
+.prod{display:grid;grid-template-columns:auto 1fr auto;gap:8px 10px;align-items:center;padding:11px 18px;border-top:1px solid var(--linea)}
+.prod.si{background:rgba(255,201,20,.09)}
+.prod .pr{grid-column:2/4;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.prod .t{padding:6px 9px}
+.prod .nom{font-weight:700;border-color:transparent;background:transparent;padding-left:0}
+.prod .nom:hover,.prod .nom:focus{border-color:var(--linea);background:#11141c;padding-left:9px}
+.alta{display:flex;gap:8px;padding:12px 18px;position:sticky;bottom:0;background:var(--panel);border-top:1px solid var(--linea)}
+/* la etiqueta: todo en --u (1 mm al imprimir, unos píxeles en pantalla) */
+.rej{position:absolute;display:grid;align-content:start}
+.et{position:relative;width:calc(var(--w)*var(--u));border-radius:calc(1.8*var(--u));overflow:hidden;outline:calc(.3*var(--u)) solid #15161d;font-family:"Archivo",sans-serif}
+.et .dis{height:calc(var(--h)*var(--u));padding:calc(var(--h)*.065*var(--u)) calc(var(--w)*.07*var(--u)) 0;display:flex;flex-direction:column;background-size:cover;background-position:center}
+.et .nombre{background:rgba(255,255,255,.96);color:#15161d;border-radius:calc(1.2*var(--u));text-align:center;font-weight:800;line-height:1.12;font-size:calc(var(--w)*.058*var(--u));padding:calc(.9*var(--u)) calc(1.4*var(--u));overflow:hidden;max-height:calc(var(--h)*.3*var(--u));overflow-wrap:anywhere}
+.et .precios{flex:1;display:flex;gap:calc(var(--w)*.045*var(--u));margin-top:calc(var(--h)*.05*var(--u));min-height:0}
+.et .caja{flex:1;min-width:0;background:rgba(255,255,255,.95);color:#15161d;border-radius:calc(1.2*var(--u));display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap}
+.et .caja span{font-weight:700;font-size:calc(var(--w)*.038*var(--u));text-transform:uppercase}
+.et .caja b{font-weight:900;font-stretch:80%;line-height:1;letter-spacing:-.02em;font-size:calc(var(--w)*.105*var(--pz)*var(--u))}
+.et .pie{height:calc(var(--h)*.2*var(--u));display:grid;place-items:center;flex:none}
+.et .pie.sin{height:calc(var(--h)*.09*var(--u))}
+.et .pie img{max-height:calc(var(--h)*.14*var(--u));max-width:calc(var(--w)*.5*var(--u));object-fit:contain}
+.et .dob{height:calc(var(--d)*var(--u));background:#fff;border-top:calc(.3*var(--u)) dashed #9aa1af;display:grid;place-items:center;color:#9aa1af;font-size:calc(2*var(--u))}
+</style>
+</head>
+<body>
+<header class="barra">
+  <img src="img/logo.webp" alt="WoFlux">
+  <div><h1>Etiquetas de tienda</h1><p>Con tu logo y tus colores, listas para imprimir en A4</p></div>
+  <div class="der"><button class="b" type="button" id="abrir">Abrir archivo</button><button class="b" type="button" id="bajar">Guardar en un archivo</button><button class="b si" type="button" id="print">Imprimir</button></div>
+</header>
+<div class="todo">
+  <div class="izq">
+    <details class="sec" open><summary>Tu marca</summary><div class="c" id="marca"></div></details>
+    <details class="sec"><summary>Precio de socio</summary><div class="c">
+      <label class="chk"><input type="checkbox" id="con"> Poner también el precio de socio</label>
+      <div class="dos"><label class="k">Cómo se llama<input id="rotulo" maxlength="22"></label><label class="k">Descuento (%)<input type="number" id="pct" min="0" max="90" step="0.5"></label></div>
+      <div class="fila"><button class="b" type="button" id="aplicar">Aplicar el descuento a todos</button></div>
+    </div></details>
+    <details class="sec"><summary>Tamaño</summary><div class="c">
+      <div class="fila"><button class="b mini" type="button" data-p="80,45,20,2,6">Grande · 8 × 4,5 cm</button><button class="b mini" type="button" data-p="60,40,15,3,5">Compacta · 6 × 4 cm</button></div>
+      <div class="dos"><label class="k">Ancho (mm)<input type="number" id="w" min="30" max="190"></label><label class="k">Alto (mm)<input type="number" id="h" min="20" max="150"></label></div>
+      <div class="dos"><label class="k">Doblez (mm)<input type="number" id="fold" min="0" max="60"></label><label class="k">Columnas<input type="number" id="cols" min="1" max="6"></label></div>
+      <div class="dos"><label class="k">Separación (mm)<input type="number" id="gap" min="0" max="20"></label><label class="k">Margen de la hoja (mm)<input type="number" id="margin" min="0" max="40"></label></div>
+      <label class="k"><span>Tamaño del precio: <b id="pzt"></b></span><input type="range" id="pz" min="60" max="180" step="5"></label>
+    </div></details>
+    <div class="sec" style="border:0"><div class="fila" style="padding:14px 18px"><b style="font-stretch:110%;font-size:16px;margin-right:auto">Productos</b><button class="b mini" type="button" id="todos">Todos</button><button class="b mini" type="button" id="ninguno">Ninguno</button><button class="b mini no" type="button" id="vaciar">Vaciar</button></div>
+      <div id="lista"></div><div class="alta"><input class="t" id="nuevo" placeholder="Nuevo producto" maxlength="80"><button class="b si" type="button" id="anadir">Añadir</button></div></div>
+  </div>
+  <main class="der-p"><p class="info" id="info"></p><div id="hojas" style="display:grid;gap:20px"></div></main>
+</div>
+<div id="imprimir"></div>
+<script src="js/marca.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); }, M = window.MARCA, K = "wf_etiquetas", NUM = ["w", "h", "fold", "cols", "gap", "margin"];
+  var LIM = { w: [30, 190], h: [20, 150], fold: [0, 60], cols: [1, 6], gap: [0, 20], margin: [0, 40] };
+  var EJ = [["BIDÓN 800 ML", 9.95], ["SHAKER", 6], ["BARRITA DE PROTEÍNA", 2.95], ["CANDADO", 5], ["TOALLA", 8], ["PROTEÍNA 500 G", 21.2], ["CREATINA 250 G", 23.65], ["MOCHILA", 32.4]];
+  var S = { prods: EJ.map(function (p, i) { return { n: p[0], p: p[1], s: red(p[1] * .9), on: i < 4 }; }), pct: 10, con: true, rotulo: "Socio", w: 60, h: 40, fold: 15, cols: 3, gap: 5, margin: 10, pz: 100 };
+  function red(x) { return Math.round(x * 100) / 100; }
+  function num(v, d) { v = parseFloat(String(v).replace(",", ".")); return isFinite(v) ? v : d; }
+  function cargar(d) {
+    ["pct", "pz"].concat(NUM).forEach(function (k) { S[k] = num(d[k], S[k]); });
+    NUM.forEach(function (k) { S[k] = Math.min(LIM[k][1], Math.max(LIM[k][0], S[k])); });
+    if (typeof d.con === "boolean") S.con = d.con;
+    if (typeof d.rotulo === "string") S.rotulo = d.rotulo.slice(0, 22);
+    if (Array.isArray(d.prods)) S.prods = d.prods.slice(0, 500).map(function (p) { return { n: String(p.n || "").slice(0, 80), p: num(p.p, 0), s: num(p.s, 0), on: !!p.on }; });
+  }
+  // la primera vez, lo que ya tuviera en el editor de antes (productos, precios y medidas)
+  function delAnterior() {
+    var v = M.leer("fp_suplementos_v3", null); if (!v || !Array.isArray(v.products) || !v.products.length) return null;
+    return Object.assign({ prods: v.products.map(function (p) { return { n: p.name, p: p.price, s: p.ultimatePrice, on: p.selected }; }), pct: v.discountPct, pz: v.priceFontScale, rotulo: "Socio Ultimate" }, v.dims || {});
+  }
+  var ini = M.leer(K, null) || delAnterior(); if (ini) cargar(ini);
+  function guarda() { M.guardar(K, S); }
+
+  function eur(n) { return (n % 1 ? n.toFixed(2).replace(".", ",") : String(n)) + " €"; }
+  function etiqueta(p) {
+    var m = M.m, fondo = m.fondo ? "background-image:linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.12)),url(" + m.fondo + ")" : "background-color:" + m.c1;
+    return '<div class="et"><div class="dis" style="' + fondo + '"><div class="nombre">' + M.esc(p.n) + '</div><div class="precios"><div class="caja"><span>Precio</span><b>' + eur(p.p) + "</b></div>" +
+      (S.con ? '<div class="caja" style="box-shadow:inset 0 calc(-1*var(--u)) 0 ' + m.c2 + '"><span>' + M.esc(S.rotulo || "Socio") + "</span><b>" + eur(p.s) + "</b></div>" : "") +
+      (m.logo ? '</div><div class="pie"><img alt="" src="' + m.logo + '"></div></div>' : '</div><div class="pie sin"></div></div>') + (S.fold ? '<div class="dob">doblar aquí</div>' : "") + "</div>";
+  }
+  function porHoja() { return S.cols * Math.max(1, Math.floor((297 - S.margin * 2 + S.gap) / (S.h + S.fold + S.gap))); }
+  function hojas(u) {
+    var sel = S.prods.filter(function (p) { return p.on; }), n = porHoja(), out = "";
+    for (var i = 0; i < sel.length; i += n)
+      out += '<div class="hoja" style="--u:' + u + ";--w:" + S.w + ";--h:" + S.h + ";--d:" + S.fold + ";--pz:" + S.pz / 100 + ';width:calc(210*var(--u));height:calc(297*var(--u))"><div class="rej" style="left:calc(' + S.margin + "*var(--u));top:calc(" + S.margin + "*var(--u));grid-template-columns:repeat(" + S.cols + ",auto);gap:calc(" + S.gap + '*var(--u))">' + sel.slice(i, i + n).map(etiqueta).join("") + "</div></div>";
+    return out;
+  }
+  function ver() {
+    var sel = S.prods.filter(function (p) { return p.on; }).length, n = porHoja(), an = Math.min(760, Math.max(300, $("hojas").parentNode.clientWidth - 44)), ancho = S.margin * 2 + S.cols * S.w + (S.cols - 1) * S.gap;
+    $("hojas").innerHTML = hojas(an / 210 + "px");
+    $("info").textContent = !sel ? "Marca algún producto para ver sus etiquetas." : ancho > 210 ? "Con esas medidas no cabe en la hoja: quita una columna o estrecha la etiqueta." :
+      sel + (sel === 1 ? " etiqueta" : " etiquetas") + " · " + Math.ceil(sel / n) + (Math.ceil(sel / n) === 1 ? " hoja" : " hojas") + " A4 · caben " + n + " por hoja";
+  }
+  function lista() {
+    $("lista").innerHTML = S.prods.map(function (p, i) {
+      return '<div class="prod' + (p.on ? " si" : "") + '" data-i="' + i + '"><input class="sel" type="checkbox" aria-label="Imprimir"' + (p.on ? " checked" : "") + '><input class="t nom" aria-label="Nombre" maxlength="80" value="' + M.esc(p.n) + '"><button class="b mini no" type="button" aria-label="Quitar">✕</button><div class="pr"><label class="k">Precio<input class="p" inputmode="decimal" value="' + String(p.p).replace(".", ",") + '"></label><label class="k">' + M.esc(S.rotulo || "Socio") + '<input class="s" inputmode="decimal" value="' + String(p.s).replace(".", ",") + '"></label></div></div>';
+    }).join("") || '<p class="sub" style="padding:4px 18px 14px">Todavía no hay productos. Añade el primero aquí abajo.</p>';
+  }
+  function campos() { NUM.concat("pct", "pz", "rotulo").forEach(function (k) { $(k).value = S[k]; }); $("con").checked = S.con; $("pzt").textContent = S.pz + " %"; }
+  function todo() { campos(); lista(); ver(); guarda(); }
+  $("lista").onchange = function (e) {
+    var f = e.target.closest(".prod"), p = f && S.prods[+f.dataset.i]; if (!p) return;
+    if (e.target.classList.contains("sel")) p.on = e.target.checked;
+    else if (e.target.classList.contains("nom")) p.n = e.target.value.trim().toUpperCase();
+    else if (e.target.classList.contains("p")) { p.p = num(e.target.value, 0); p.s = red(p.p * (1 - S.pct / 100)); }
+    else p.s = num(e.target.value, 0);
+    todo();
+  };
+  $("lista").onclick = function (e) { if (e.target.tagName === "BUTTON") { var i = +e.target.closest(".prod").dataset.i; if (confirm("¿Quitar «" + S.prods[i].n + "»?")) { S.prods.splice(i, 1); todo(); } } };
+  function anadir() { var n = $("nuevo").value.trim().toUpperCase(); if (!n) return; S.prods.push({ n: n, p: 0, s: 0, on: true }); $("nuevo").value = ""; todo(); var u = $("lista").lastElementChild.querySelector(".p"); u.focus(); u.select(); }
+  $("anadir").onclick = anadir; $("nuevo").onkeydown = function (e) { if (e.key === "Enter") anadir(); };
+  $("todos").onclick = function () { S.prods.forEach(function (p) { p.on = true; }); todo(); };
+  $("ninguno").onclick = function () { S.prods.forEach(function (p) { p.on = false; }); todo(); };
+  $("vaciar").onclick = function () { if (S.prods.length && confirm("¿Quitar los " + S.prods.length + " productos?")) { S.prods = []; todo(); } };
+  $("aplicar").onclick = function () { S.prods.forEach(function (p) { p.s = red(p.p * (1 - S.pct / 100)); }); todo(); };
+  $("con").onchange = function () { S.con = this.checked; ver(); guarda(); };
+  $("rotulo").oninput = function () { S.rotulo = this.value; ver(); guarda(); };
+  $("rotulo").onchange = $("pct").onchange = lista;
+  $("pct").oninput = function () { S.pct = Math.min(90, Math.max(0, num(this.value, 0))); guarda(); };
+  $("pz").oninput = function () { S.pz = +this.value; $("pzt").textContent = S.pz + " %"; ver(); guarda(); };
+  NUM.forEach(function (k) { $(k).oninput = function () { var v = num(this.value, NaN); if (v >= LIM[k][0] && v <= LIM[k][1]) { S[k] = k === "cols" ? Math.round(v) : v; ver(); guarda(); } }; $(k).onchange = campos; });
+  document.querySelectorAll("[data-p]").forEach(function (b) { b.onclick = function () { var v = b.dataset.p.split(",").map(Number); S.w = v[0]; S.h = v[1]; S.fold = v[2]; S.cols = v[3]; S.gap = v[4]; S.margin = 10; todo(); }; });
+  $("print").onclick = function () { if (!S.prods.some(function (p) { return p.on; })) { alert("Marca al menos un producto."); return; } $("imprimir").innerHTML = hojas("1mm"); setTimeout(print, 60); };
+  $("bajar").onclick = function () { M.bajar("etiquetas", S); };
+  $("abrir").onclick = function () { M.subir("etiquetas", function (d) { cargar(d); todo(); }); };
+  var tR; addEventListener("resize", function () { clearTimeout(tR); tR = setTimeout(ver, 120); });
+  campos(); lista(); M.panel($("marca"), ver);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#15161d">
+<title>Parte de turno · WoFlux</title>
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<style>
+:root{--fondo:#15161d;--panel:#1c2230;--panel-2:#262e40;--linea:#343e54;--txt:#eef1f7;--txt-2:#a9b3c8;--marca:#ffc914;--sobre:#15161d;--bien:#38cc7d;--mal:#ff7b72;--f:"Archivo","Segoe UI",system-ui,sans-serif}
+:root.claro{--fondo:#eef0f4;--panel:#fff;--panel-2:#e3e7ee;--linea:#c9cfda;--txt:#15161d;--txt-2:#515a6c;--marca:#ffc914;--bien:#13804a;--mal:#b3261e}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--fondo);color:var(--txt);font:400 16px/1.45 var(--f);padding-bottom:calc(176px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--marca);outline-offset:2px;border-radius:6px}
+.ancho{max-width:760px;margin:0 auto;padding-inline:16px}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+
+header{position:sticky;top:0;z-index:5;background:var(--fondo);border-bottom:1px solid var(--linea)}
+.fila{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+.fila img{width:40px;height:40px}
+.quien{flex:1;min-width:150px}
+h1{font-size:18px}
+.quien p{font-size:13.5px;color:var(--txt-2)}
+.tema{width:42px;height:42px;border:1px solid var(--linea);border-radius:50%;background:var(--panel);display:grid;place-items:center}
+.turnos{display:flex;background:var(--panel-2);border-radius:10px;padding:4px;flex:1 1 220px}
+.turnos button{flex:1;border:0;background:transparent;border-radius:7px;padding:9px 10px;font-weight:700;color:var(--txt-2)}
+.turnos [aria-pressed=true]{background:var(--marca);color:var(--sobre)}
+.plan{display:inline-flex;align-items:center;min-height:42px;padding-inline:14px;border:1px solid var(--marca);border-radius:10px;font-weight:700;text-decoration:none;color:var(--txt)}
+.avance{height:6px;background:var(--panel-2)}
+.avance i{display:block;height:100%;width:0;background:var(--bien);transition:width .25s}
+
+.zona{margin-top:16px;border-radius:14px;background:var(--panel);border:1px solid var(--linea);overflow:hidden}
+.zona .tira{height:10px;background:var(--zc)}
+.zona .dentro{display:flex;gap:12px;align-items:center;padding:14px 16px;flex-wrap:wrap}
+.zona h2{font-size:21px}
+.zona p{color:var(--txt-2);font-size:14px;margin-top:2px}
+.zona .texto{flex:1;min-width:200px}
+.flechas{display:flex;gap:8px}
+.flechas button{width:46px;height:46px;border:0;border-radius:10px;background:var(--panel-2);font-size:22px;font-weight:700}
+.volver{border:0;background:var(--marca);color:var(--sobre);font-weight:700;border-radius:10px;padding:11px 14px}
+.nota{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--linea);font-size:14.5px;color:var(--txt-2)}
+.nota b{color:var(--txt)}
+.nota.ojo{border-color:var(--marca)}
+
+.grupo{margin-top:10px;background:var(--panel);border:1px solid var(--linea);border-radius:12px;overflow:hidden}
+.grupo.todo{border-color:var(--bien)}
+.cab{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;text-align:left;padding:14px 16px}
+.cab .punto{width:12px;height:12px;border-radius:50%;background:var(--zc,var(--panel-2));flex:none}
+.cab h3{font-size:17px}
+.cab span.sub{display:block;font-size:13.5px;color:var(--txt-2);font-weight:400}
+.cab .titulo{flex:1;min-width:0}
+.cuantas{font-variant-numeric:tabular-nums;font-weight:700;font-size:14px;color:var(--txt-2)}
+.todo .cuantas{color:var(--bien)}
+.lista{border-top:1px solid var(--linea)}
+.lista[hidden]{display:none}
+.tarea{display:flex;gap:14px;align-items:flex-start;width:100%;border:0;border-top:1px solid var(--linea);background:transparent;text-align:left;padding:13px 16px}
+.tarea:first-child{border-top:0}
+.tarea .caja{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--txt-2);display:grid;place-items:center;font-weight:900;line-height:1}
+.tarea small{display:block;font-size:13.5px;color:var(--txt-2)}
+.tarea[data-e=si] .caja{background:var(--bien);border-color:var(--bien);color:var(--fondo)}
+.tarea[data-e=no] .caja{background:var(--panel-2);border-color:var(--panel-2)}
+.tarea[data-e=si] .que,.tarea[data-e=no] .que{color:var(--txt-2);text-decoration:line-through}
+.mirar .tarea{cursor:default;opacity:.65}
+.extra-tit{margin-top:22px;font-size:18px}
+.extra-sub{color:var(--txt-2);font-size:14.5px}
+
+.enviar{position:fixed;inset:auto 0 0;z-index:5;background:var(--fondo);border-top:1px solid var(--linea);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+.enviar .ancho{display:grid;grid-template-columns:1fr auto;gap:10px}
+.wa{border:0;border-radius:12px;background:#1faa53;color:#fff;font-weight:800;font-size:18px;padding:15px}
+.copiar,.extra,.cero{border:1px solid var(--linea);background:var(--panel);border-radius:12px;font-weight:700;padding:12px 16px}
+.extra[aria-pressed=true]{background:var(--marca);color:var(--sobre);border-color:var(--marca)}
+.cero{color:var(--mal)}
+.abajo{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.aviso{position:fixed;left:50%;bottom:190px;transform:translateX(-50%);background:var(--txt);color:var(--fondo);font-weight:700;font-size:14.5px;padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:92vw;text-align:center}
+.aviso.si{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="ancho fila">
+    <img src="img/logo.webp" alt="WoFlux">
+    <div class="quien"><h1>Parte de turno<span id="club"></span></h1><p id="fecha"></p></div>
+    <a class="plan" id="plan" href="limpieza.html">Ver el protocolo</a>
+    <button class="tema" id="tema" type="button" aria-label="Cambiar entre claro y oscuro">◐</button>
+    <div class="turnos" role="group" aria-label="Turno"><button type="button" data-t="M">Mañana</button><button type="button" data-t="T">Tarde</button></div>
+  </div>
+  <div class="avance"><i id="barra"></i></div>
+</header>
+
+<main class="ancho">
+  <section class="zona" id="zona"><div class="tira"></div><div class="dentro">
+    <div class="texto"><h2 id="z-nombre"></h2><p id="z-sub"></p></div>
+    <button class="volver" id="volver" type="button" hidden>Volver a hoy</button>
+    <div class="flechas" id="flechas"><button type="button" data-d="-1" aria-label="Zona anterior">‹</button><button type="button" data-d="1" aria-label="Zona siguiente">›</button></div>
+  </div></section>
+  <div class="nota ojo" id="nota"></div>
+  <div id="lista"></div>
+</main>
+
+<div class="enviar"><div class="ancho">
+  <button class="wa" id="wa" type="button">Enviar al grupo</button>
+  <button class="copiar" id="copiar" type="button">Copiar</button>
+  <div class="abajo"><button class="extra" id="extra" type="button" aria-pressed="false">Añadir extra</button><button class="cero" id="cero" type="button">Empezar de cero</button></div>
+</div></div>
+<div class="aviso" id="aviso" role="status"></div>
+
+<script src="js/zoning.js"></script>
+<script>
+ZONING.cargar(function (C, NOMBRE) {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); }, hoy = new Date(), n = C.zonas.length;
+  var ZHOY = ZONING.zona(C, hoy), viendo = ZHOY, extra = false, turno, marcas, masMarcas, abiertos = {};
+  function leer(k) { try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch (e) { return {}; } }
+  function guardar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  var base = "wf_parte_" + NOMBRE + "_" + ZONING.clave(hoy) + "_";
+  function kT() { return base + turno; }
+  var kX = base + "extra";
+  function may(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  var fechaTxt = may(hoy.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" }));
+
+  // ── los bloques del turno: los mínimos y el zoning de la zona que se mira ──
+  function zonaInfo(i) { return i < 0 ? C.domingo : C.zonas[i]; }
+  function zonaTxt(i) { return i < 0 ? C.domingo.nombre : "Zona " + (i + 1) + " · " + C.zonas[i].nombre; }
+  function bloqueZona(i, pre) {
+    return { id: pre + i, titulo: "Zoning: " + zonaTxt(i), nota: (zonaInfo(i).pista || "Con el tiempo que quede del turno"), color: zonaInfo(i).color, tres: true,
+             tareas: ZONING.tareas(C, i).map(function (t, j) { return { id: pre + i + "_" + j, t: t }; }) };
+  }
+  function bloques() {
+    var b = C.turnos[turno].minimos.map(function (g, i) {
+      return { id: "m" + i, titulo: g.titulo, nota: g.nota, tareas: g.tareas.map(function (t, j) {
+        return typeof t === "string" ? { id: turno + i + "_" + j, t: t } : { id: turno + i + "_" + j, t: t.t, nota: t.nota }; }) };
+    });
+    b.push(bloqueZona(viendo, "z"));
+    if (C.juntas && hoy.getDay() === C.juntas.dia && viendo === ZHOY)
+      b.push({ id: "jun", titulo: C.juntas.titulo, nota: "Aprovechad que sois dos", color: "#ffc914", tres: true, juntas: true, tareas: [{ id: "jun_0", t: C.juntas.texto }] });
+    return b;
+  }
+  function bloquesExtra() {
+    var out = [];
+    for (var i = -1; i < n; i++) if (i !== ZHOY) out.push(bloqueZona(i, "x"));
+    out.push(out.shift());                                             // la del domingo, al final
+    if (ZHOY === -1) out.unshift(out.pop());
+    return out;
+  }
+  function hechas(b, m, cual) { return b.tareas.filter(function (t) { return cual ? m[t.id] === cual : m[t.id]; }).length; }
+
+  // ── pintar ──
+  function nodo(tag, cl, txt) { var e = document.createElement(tag); if (cl) e.className = cl; if (txt) e.textContent = txt; return e; }
+  function pintarBloque(b, m, mirar) {
+    var g = nodo("section", "grupo" + (hechas(b, m) === b.tareas.length ? " todo" : "") + (mirar ? " mirar" : ""));
+    if (b.color) g.style.setProperty("--zc", b.color);
+    var c = nodo("button", "cab"); c.type = "button";
+    if (b.color) c.appendChild(nodo("span", "punto"));
+    var tt = nodo("div", "titulo"); tt.appendChild(nodo("h3", "", b.titulo)); if (b.nota) tt.appendChild(nodo("span", "sub", b.nota));
+    c.appendChild(tt); c.appendChild(nodo("span", "cuantas", hechas(b, m, "si") + " de " + b.tareas.length));
+    var l = nodo("div", "lista"); l.hidden = !abiertos[b.id];
+    c.setAttribute("aria-expanded", !l.hidden);
+    c.onclick = function () { abiertos[b.id] = l.hidden; l.hidden = !l.hidden; c.setAttribute("aria-expanded", !l.hidden); };
+    b.tareas.forEach(function (t) {
+      var f = nodo("button", "tarea"); f.type = "button";
+      var e = m[t.id]; if (e) f.dataset.e = e;
+      f.appendChild(nodo("span", "caja", e === "si" ? "✓" : e === "no" ? "–" : ""));
+      var q = nodo("span"); q.appendChild(nodo("span", "que", t.t)); if (t.nota) q.appendChild(nodo("small", "", t.nota)); f.appendChild(q);
+      f.setAttribute("aria-label", t.t + (e === "si" ? ". Hecha" : e === "no" ? ". No hacía falta" : ". Sin hacer"));
+      f.onclick = function () {
+        if (mirar) { aviso("Esa zona no es la de hoy. Para apuntarla, pulsa «Añadir extra»."); return; }
+        var v = m[t.id];
+        if (!v) m[t.id] = "si"; else if (v === "si" && b.tres) { m[t.id] = "no"; aviso("No hacía falta"); } else delete m[t.id];
+        guardar(m === marcas ? kT() : kX, m); pintar();
+      };
+      l.appendChild(f);
+    });
+    g.appendChild(c); g.appendChild(l);
+    return g;
+  }
+  function pintar() {
+    var otra = viendo !== ZHOY, z = zonaInfo(viendo), L = $("lista"), y = scrollY;
+    $("zona").style.setProperty("--zc", z.color);
+    $("z-nombre").textContent = zonaTxt(viendo);
+    $("z-sub").textContent = otra ? "Hoy toca: " + zonaTxt(ZHOY) : ZHOY < 0 ? "Los domingos, siempre lo mismo" : "La zona de hoy · semana " + (ZONING.semana(C, hoy) + 1) + " de " + n;
+    $("volver").hidden = !otra; $("flechas").hidden = ZHOY < 0; $("flechas").style.display = ZHOY < 0 ? "none" : "";
+    $("nota").innerHTML = otra ? "Estás <b>mirando otra zona</b>: aquí no se marca nada." : C.turnos[turno].aviso;
+    var bs = bloques();
+    L.textContent = "";
+    bs.forEach(function (b) { if (abiertos[b.id] === undefined) abiertos[b.id] = true; L.appendChild(pintarBloque(b, marcas, otra)); });
+    if (extra) {
+      L.appendChild(nodo("h2", "extra-tit", "Extra: lo que has adelantado de otras zonas"));
+      L.appendChild(nodo("p", "extra-sub", "Marca solo lo que hayas hecho. Sale en el mismo mensaje."));
+      bloquesExtra().forEach(function (b) { L.appendChild(pintarBloque(b, masMarcas, false)); });
+    }
+    var todas = bs.reduce(function (s, b) { return s + b.tareas.length; }, 0), van = bs.reduce(function (s, b) { return s + hechas(b, marcas); }, 0);
+    $("barra").style.width = (100 * van / todas) + "%";
+    $("fecha").textContent = fechaTxt + " · " + van + " de " + todas;
+    document.querySelectorAll(".turnos button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.t === turno); });
+    $("extra").setAttribute("aria-pressed", extra); $("extra").textContent = extra ? "Quitar extra" : "Añadir extra";
+    scrollTo(0, y);
+  }
+
+  // ── el mensaje del grupo ──
+  function mensaje() {
+    var v = viendo; viendo = ZHOY; var bs = bloques(); viendo = v;                      // siempre, el de la zona de hoy
+    var R = "─────────────────────\n", todas = 0, van = 0;
+    bs.forEach(function (b) { todas += b.tareas.length; van += hechas(b, marcas); });
+    var m = "🧽 LIMPIEZA · " + C.club.toUpperCase() + "\n📋 Parte de turno: " + C.turnos[turno].nombre + " · " + fechaTxt + "\n" + R + "✅ " + van + " de " + todas + " tareas\n";
+    if (van === todas) m += "\n🟢 TODO HECHO: turno cerrado sin nada pendiente\n";
+    else {
+      m += "\n⚠️ PENDIENTE:\n";
+      bs.forEach(function (b) {
+        var p = b.tareas.filter(function (t) { return !marcas[t.id]; });
+        if (p.length) m += "\n  📌 " + b.titulo + "\n" + p.map(function (t) { return "    • " + t.t + "\n"; }).join("");
+      });
+    }
+    m += "\n" + R + "✅ HECHO:\n";
+    bs.forEach(function (b) {
+      var s = hechas(b, marcas, "si"), no = hechas(b, marcas, "no");
+      if (s || no) m += "  " + (s + no === b.tareas.length ? "✓" : "~") + " " + b.titulo + " (" + s + " de " + b.tareas.length + ")" + (no ? " · " + no + " no hacía falta" : "") + "\n";
+    });
+    if (extra) {
+      var x = bloquesExtra().filter(function (b) { return hechas(b, masMarcas, "si"); });
+      if (x.length) m += R + "⭐ EXTRA:\n" + x.map(function (b) {
+        return "\n  " + b.titulo.replace("Zoning: ", "") + "\n" + b.tareas.filter(function (t) { return masMarcas[t.id] === "si"; }).map(function (t) { return "    • " + t.t + "\n"; }).join("");
+      }).join("");
+    }
+    return m + R + "🔄 " + zonaTxt(ZHOY);
+  }
+  function copiar(txt) { return navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(txt) : Promise.reject(); }
+  $("wa").onclick = function () {
+    var t = mensaje(), movil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    copiar(t).catch(function () {});
+    if (movil) location.href = "whatsapp://send?text=" + encodeURIComponent(t); else open("https://web.whatsapp.com/send?text=" + encodeURIComponent(t), "_blank");
+    aviso("Elige " + C.grupo + ". El texto también queda copiado.");
+  };
+  $("copiar").onclick = function () { copiar(mensaje()).then(function () { aviso("Copiado"); }, function () { aviso("No se ha podido copiar"); }); };
+  $("cero").onclick = function () { if (confirm("¿Borrar lo marcado en este turno y empezar de cero?")) { marcas = {}; guardar(kT(), marcas); pintar(); } };
+  $("extra").onclick = function () { extra = !extra; pintar(); };
+  $("volver").onclick = function () { viendo = ZHOY; pintar(); };
+  $("flechas").onclick = function (e) { var b = e.target.closest("button"); if (b) { viendo = (viendo + +b.dataset.d + n) % n; pintar(); } };
+  document.querySelectorAll(".turnos button").forEach(function (b) { b.onclick = function () { poner(b.dataset.t); }; });
+  var tA;
+  function aviso(t) { var a = $("aviso"); a.textContent = t; a.classList.add("si"); clearTimeout(tA); tA = setTimeout(function () { a.classList.remove("si"); }, 2800); }
+  function poner(t) { turno = t; marcas = leer(kT()); masMarcas = leer(kX); if (Object.keys(masMarcas).length) extra = true; abiertos = {}; pintar(); }
+  function tema(claro) { document.documentElement.classList.toggle("claro", claro); try { localStorage.setItem("wf_tema", claro ? "claro" : "oscuro"); } catch (e) {} }
+  $("tema").onclick = function () { tema(!document.documentElement.classList.contains("claro")); };
+  try { if (localStorage.getItem("wf_tema") === "claro") tema(true); } catch (e) {}
+  $("club").textContent = " · " + C.club; $("plan").href = "limpieza.html" + location.search;
+  var min = hoy.getHours() * 60 + hoy.getMinutes();
+  poner(min >= 270 && min < 840 ? "M" : "T");
+  setInterval(function () { if (ZONING.clave(new Date()) !== ZONING.clave(hoy)) location.reload(); }, 60000);
+});
+</script>
+</body>
+</html>
