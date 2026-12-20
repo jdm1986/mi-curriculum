@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.294be29f.css",
-    "main.js": "/static/js/main.dfae6d3e.js",
+    "main.js": "/static/js/main.be497f16.js",
     "static/js/453.ff3adc7b.chunk.js": "/static/js/453.ff3adc7b.chunk.js",
     "static/media/ESP32_2.JPG": "/static/media/ESP32_2.6658ca0bd0642e88ab84.JPG",
     "static/media/ESP32_6.JPG": "/static/media/ESP32_6.6a58a8c62cdadfc6df04.JPG",
@@ -39,37 +39,37 @@
     "static/media/rvirtualyaumentada.png": "/static/media/rvirtualyaumentada.91276141c9c01466174c.png",
     "static/media/gestionep5.png": "/static/media/gestionep5.ee97eb98f2dba8e5add5.png",
     "static/media/iabigdata.png": "/static/media/iabigdata.b9cf9f561761069e427a.png",
-    "static/media/controldiapruebasocio.png": "/static/media/controldiapruebasocio.041c76b19181c9564891.png",
     "static/media/gestiondeportivafemxa.png": "/static/media/gestiondeportivafemxa.4d26c4111ad7e655f6c6.png",
     "static/media/gestionep2.png": "/static/media/gestionep2.f0777096747e991ffc37.png",
     "static/media/gestionep3.png": "/static/media/gestionep3.89cb0cb2a4f051f5032a.png",
     "static/media/CERTIFICADOMARKETING.png": "/static/media/CERTIFICADOMARKETING.dac0d0826d01c477d230.png",
-    "static/media/retencionsocioslistabobajas.png": "/static/media/retencionsocioslistabobajas.5f3c27849c4731c22297.png",
     "static/media/gestionep1.png": "/static/media/gestionep1.93b6b71cda65802abc9b.png",
     "static/media/Python.png": "/static/media/Python.1aa6ca1f88fb4dddd19e.png",
     "static/media/proyectofinal3.png": "/static/media/proyectofinal3.71066a06b568710b5a9b.png",
     "static/media/incidenciasSala.png": "/static/media/incidenciasSala.268f4273b97c363fd0ea.png",
+    "static/media/controldiapruebasocio.png": "/static/media/controldiapruebasocio.0774bab0acbccff17851.png",
     "static/media/udemipowerbi.png": "/static/media/udemipowerbi.14bbf75340b5b7a5379f.png",
+    "static/media/retencionsocioslistabobajas.png": "/static/media/retencionsocioslistabobajas.0bacd42dac7eb76d5beb.png",
     "static/media/UdemiSQL.png": "/static/media/UdemiSQL.57f84ba623746ae4010b.png",
-    "static/media/retencionsocioslistadoNPS.png": "/static/media/retencionsocioslistadoNPS.5469e8298c0ae59170d1.png",
-    "static/media/retencionsocioslistadodevolucionesbancarias.png": "/static/media/retencionsocioslistadodevolucionesbancarias.709947cb45e855019cba.png",
     "static/media/pizarraobjetivosStaff.png": "/static/media/pizarraobjetivosStaff.6d929faa44ec081a3e83.png",
     "static/media/proyectofinal2.png": "/static/media/proyectofinal2.af4de874bf3d6446bb5f.png",
     "static/media/reporteinteracciones.png": "/static/media/reporteinteracciones.bbd2e67302746fc18401.png",
     "static/media/proyectofinal1.png": "/static/media/proyectofinal1.6b51a4c68eadc72d2846.png",
     "static/media/wdwpskills.png": "/static/media/wdwpskills.765300e3739fc79101b4.png",
     "static/media/checklistaperturaclub.png": "/static/media/checklistaperturaclub.0660d0e19bdee2006c2d.png",
+    "static/media/retencionsocioslistadodevolucionesbancarias.png": "/static/media/retencionsocioslistadodevolucionesbancarias.aa4b51000a5cd44aa1ad.png",
+    "static/media/retencionsocioslistadoNPS.png": "/static/media/retencionsocioslistadoNPS.303cdfcb879acc147c22.png",
     "static/media/listadoincidenciassocios.png": "/static/media/listadoincidenciassocios.047aeb45a463111b03bb.png",
     "static/media/retencionsocioreto21dias.png": "/static/media/retencionsocioreto21dias.f74cd1860bcb9b8edbcb.png",
     "static/media/notasDAW.png": "/static/media/notasDAW.4ba0aad04f0bb00bd4ef.png",
     "static/media/crossfitlevel1.png": "/static/media/crossfitlevel1.9d491c0951a720cda92c.png",
     "index.html": "/index.html",
     "main.294be29f.css.map": "/static/css/main.294be29f.css.map",
-    "main.dfae6d3e.js.map": "/static/js/main.dfae6d3e.js.map",
+    "main.be497f16.js.map": "/static/js/main.be497f16.js.map",
     "453.ff3adc7b.chunk.js.map": "/static/js/453.ff3adc7b.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.294be29f.css",
-    "static/js/main.dfae6d3e.js"
+    "static/js/main.be497f16.js"
   ]
 }
