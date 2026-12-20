@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Placas de nombre · WoFlux</title>
+<meta name="description" content="Placas identificativas para tu equipo, con tu logo y tus colores, listas para imprimir en A4.">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,75..125,400..900;1,75..125,400..900&display=swap">
+<link rel="stylesheet" href="css/herramienta.css">
+<style>
+.per{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:8px;align-items:center;padding:8px 18px;border-top:1px solid var(--linea)}
+.per .t{padding:7px 9px}
+.per .t:first-of-type{font-weight:700}
+.alta{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;padding:12px 18px;position:sticky;bottom:0;background:var(--panel);border-top:1px solid var(--linea)}
+.estilos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* la placa: todo en --u (1 mm al imprimir, unos píxeles en pantalla) */
+.rej{position:absolute;display:grid;align-content:start}
+.pl{position:relative;width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u));overflow:hidden;background-size:cover;background-position:center;border-radius:calc(.8*var(--u));font-family:"Archivo",Arial,sans-serif}
+.pl .corte{position:absolute;inset:0;clip-path:polygon(0 0,44% 0,36% 100%,0 100%)}
+.pl .logo{position:absolute;left:4%;top:10%;height:80%;width:31%;display:grid;place-items:center}
+.pl .logo img{max-width:100%;max-height:100%;width:var(--lg);object-fit:contain}
+.pl .logo span{border:1px dashed currentColor;border-radius:calc(.8*var(--u));padding:.4em .6em;font-size:calc(2.6*var(--u));opacity:.75;white-space:nowrap}
+.pl .raya{position:absolute;left:38%;top:16%;height:68%;width:calc(.7*var(--u))}
+.pl .tx{position:absolute;left:43%;right:3%;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;white-space:nowrap;overflow:hidden}
+.pl .tx b{font-weight:900;line-height:1.08;font-size:calc(var(--ns)*.3528*var(--u));letter-spacing:var(--sp)}
+.pl .tx i{font-size:calc(var(--rs)*.3528*var(--u));line-height:1.25}
+#imprimir .vacio{display:none}
+</style>
+</head>
+<body>
+<header class="barra">
+  <img src="img/logo.webp" alt="WoFlux">
+  <div><h1>Placas de nombre</h1><p>Para tu equipo, con tu logo y tus colores</p></div>
+  <div class="der"><button class="b" type="button" id="abrir">Abrir archivo</button><button class="b" type="button" id="bajar">Guardar en un archivo</button><button class="b si" type="button" id="print">Imprimir</button></div>
+</header>
+<div class="todo">
+  <div class="izq">
+    <details class="sec" open><summary>Tu marca</summary><div class="c" id="marca"></div></details>
+    <details class="sec" open><summary>Diseño</summary><div class="c">
+      <div class="estilos" id="estilos"><button class="b" type="button" data-e="dos">Dos colores</button><button class="b" type="button" data-e="liso">Color liso</button><button class="b" type="button" data-e="blanca">Blanca</button><button class="b" type="button" data-e="fondo">Con mi fondo</button></div>
+      <div class="dos"><label class="k">Letra<select id="letra"><option value="auto">La que mejor se lea</option><option value="#15161d">Oscura</option><option value="#ffffff">Clara</option></select></label><label class="k">Borde<select id="borde"><option value="no">Sin borde</option><option value="fino">Fino</option><option value="color">Con tu color</option></select></label></div>
+      <label class="k"><span>Tamaño del nombre: <b id="nst"></b></span><input type="range" id="ns" min="8" max="34"></label>
+      <label class="k"><span>Tamaño del cargo: <b id="rst"></b></span><input type="range" id="rs" min="6" max="22"></label>
+      <label class="k"><span>Tamaño del logo: <b id="lgt"></b></span><input type="range" id="lg" min="30" max="100" step="5"></label>
+      <label class="k"><span>Separación de las letras: <b id="spt"></b></span><input type="range" id="sp" min="0" max="20"></label>
+    </div></details>
+    <details class="sec"><summary>Tamaño</summary><div class="c">
+      <div class="fila"><button class="b mini" type="button" data-p="72,28,2,6,10">Normal · 72 × 28</button><button class="b mini" type="button" data-p="85,54,2,6,10">Tarjeta · 85 × 54</button><button class="b mini" type="button" data-p="60,20,3,5,10">Pequeña · 60 × 20</button><button class="b mini" type="button" data-p="90,35,2,6,12">Grande · 90 × 35</button></div>
+      <div class="dos"><label class="k">Ancho (mm)<input type="number" id="w" min="30" max="150"></label><label class="k">Alto (mm)<input type="number" id="h" min="10" max="120"></label></div>
+      <div class="dos"><label class="k">Columnas<input type="number" id="cols" min="1" max="5"></label><label class="k">Separación (mm)<input type="number" id="gap" min="0" max="20"></label></div>
+      <div class="dos"><label class="k">Margen de la hoja (mm)<input type="number" id="margin" min="0" max="40"></label><label class="k">Ajuste al imprimir (%)<input type="number" id="aj" min="80" max="120" step="0.5"></label></div>
+      <p class="sub">Imprime una, mídela y, si sale más pequeña de lo que pone, sube el ajuste.</p>
+    </div></details>
+    <div class="sec" style="border:0"><div class="fila" style="padding:14px 18px"><b style="font-stretch:110%;font-size:16px;margin-right:auto">Tu equipo</b><button class="b mini" type="button" id="todos">Todos</button><button class="b mini" type="button" id="ninguno">Ninguno</button><button class="b mini no" type="button" id="vaciar">Vaciar</button></div>
+      <div id="lista"></div><div class="alta"><input class="t" id="nn" placeholder="Nombre" maxlength="40"><input class="t" id="nr" placeholder="Cargo" maxlength="40"><button class="b si" type="button" id="anadir">Añadir</button></div></div>
+  </div>
+  <main class="der-p"><p class="info" id="info"></p><div id="hojas" style="display:grid;gap:20px"></div></main>
+</div>
+<div id="imprimir"></div>
+<script src="js/marca.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); }, M = window.MARCA, K = "wf_placas", NUM = ["w", "h", "cols", "gap", "margin", "aj"], RAN = ["ns", "rs", "lg", "sp"];
+  var LIM = { w: [30, 150], h: [10, 120], cols: [1, 5], gap: [0, 20], margin: [0, 40], aj: [80, 120], ns: [8, 34], rs: [6, 22], lg: [30, 100], sp: [0, 20] };
+  var S = { gente: [["LAURA", "Asesora"], ["CARLOS", "Manager"], ["SERGIO", "Asesor"], ["MARTA", "Coach"], ["ELENA", "Asesora"], ["PABLO", "Prácticas"]].map(function (x) { return { n: x[0], r: x[1], on: true }; }),
+            e: "dos", letra: "auto", borde: "no", ns: 18, rs: 12, lg: 90, sp: 4, w: 72, h: 28, cols: 2, gap: 6, margin: 10, aj: 106 };
+  function num(v, d) { v = parseFloat(String(v).replace(",", ".")); return isFinite(v) ? v : d; }
+  function cargar(d) {
+    NUM.concat(RAN).forEach(function (k) { S[k] = Math.min(LIM[k][1], Math.max(LIM[k][0], num(d[k], S[k]))); });
+    if (/^(dos|liso|blanca|fondo)$/.test(d.e)) S.e = d.e;
+    if (/^(auto|#15161d|#ffffff)$/.test(d.letra)) S.letra = d.letra;
+    if (/^(no|fino|color)$/.test(d.borde)) S.borde = d.borde;
+    if (Array.isArray(d.gente)) S.gente = d.gente.slice(0, 300).map(function (p) { return { n: String(p.n || "").slice(0, 40), r: String(p.r || "").slice(0, 40), on: !!p.on }; });
+  }
+  // la primera vez, el equipo y las medidas que ya tuviera en el editor de antes
+  function delAnterior() {
+    var v = M.leer("fp_placas_v2", null); if (!v || !Array.isArray(v.staff) || !v.staff.length) return null;
+    var d = v.dims || {};
+    return { gente: v.staff.map(function (p) { return { n: p.name, r: p.role, on: p.selected }; }), ns: v.nameSize, rs: v.roleSize, sp: v.spacing, w: d.w, h: d.h, cols: d.cols, gap: d.gap, margin: d.mh };
+  }
+  var ini = M.leer(K, null) || delAnterior(); if (ini) cargar(ini);
+  function guarda() { M.guardar(K, S); }
+  // si el nombre o el cargo no caben, su letra baja lo justo
+  var lienzo = document.createElement("canvas").getContext("2d");
+  function cabe(txt, pt, fuente, sep) {
+    lienzo.font = fuente + ' 100px Archivo, Arial, sans-serif';
+    return Math.min(1, S.w * .53 / ((lienzo.measureText(txt).width / 100 + txt.length * sep) * pt * .3528 || 1));
+  }
+  function placa(p) {
+    var m = M.m, e = S.e === "fondo" && !m.fondo ? "dos" : S.e, izq = m.c1, der = m.c2, fondo;
+    if (e === "liso") izq = der = m.c1; else if (e === "blanca") izq = der = "#ffffff"; else if (e === "fondo") izq = der = "#15161d";
+    fondo = e === "fondo" ? "background-image:url(" + m.fondo + ")" : "background-color:" + der;
+    var letra = S.letra === "auto" ? (e === "fondo" ? "#ffffff" : M.tinta(der)) : S.letra, sombra = e === "fondo" && letra === "#ffffff" ? ";text-shadow:0 0 calc(.8*var(--u)) rgba(0,0,0,.65)" : "";
+    var borde = S.borde === "no" ? "" : ";box-shadow:inset 0 0 0 calc(" + (S.borde === "fino" ? ".2*var(--u)) #aab1bf" : ".7*var(--u)) " + (e === "dos" ? m.c1 : m.c2));
+    return '<div class="pl" style="' + fondo + borde + '">' + (e === "dos" ? '<div class="corte" style="background:' + izq + '"></div>' : "") +
+      '<div class="logo" style="color:' + M.tinta(izq) + '">' + (m.logo ? '<img alt="" src="' + m.logo + '">' : '<span class="vacio">Tu logo</span>') + "</div>" +
+      (e === "liso" || e === "blanca" ? '<div class="raya" style="background:' + m.c2 + '"></div>' : "") +
+      '<div class="tx" style="color:' + letra + sombra + '"><b style="font-size:calc(var(--ns)*.3528*' + cabe(p.n, S.ns, "900", S.sp / 100).toFixed(3) + '*var(--u))">' + M.esc(p.n) +
+      '</b><i style="font-size:calc(var(--rs)*.3528*' + cabe(p.r, S.rs, "italic 400", 0).toFixed(3) + '*var(--u))">' + M.esc(p.r) + "</i></div></div>";
+  }
+  /* `f`: al imprimir, la placa sale con el ajuste; las columnas y las filas se cuentan ya con él */
+  function reparto(f) { return S.cols * Math.max(1, Math.floor((297 - S.margin * 2 + S.gap) / (S.h * f + S.gap))); }
+  function hojas(u, f) {
+    var sel = S.gente.filter(function (p) { return p.on; }), n = reparto(S.aj / 100), out = "";
+    for (var i = 0; i < sel.length; i += n)
+      out += '<div class="hoja" style="--u:' + u + ';width:calc(210*var(--u));height:calc(297*var(--u))"><div class="rej" style="left:calc(' + S.margin + "*var(--u));top:calc(" + S.margin + "*var(--u));grid-template-columns:repeat(" + S.cols + ",auto);gap:calc(" + S.gap + "*var(--u));--w:" + S.w * f + ";--h:" + S.h * f + ";--ns:" + S.ns * f + ";--rs:" + S.rs * f + ";--lg:" + S.lg + "%;--sp:" + S.sp / 100 + 'em">' + sel.slice(i, i + n).map(placa).join("") + "</div></div>";
+    return out;
+  }
+  function ver() {
+    var sel = S.gente.filter(function (p) { return p.on; }).length, n = reparto(S.aj / 100), an = Math.min(720, Math.max(300, $("hojas").parentNode.clientWidth - 44)), ancho = S.margin * 2 + S.cols * S.w * S.aj / 100 + (S.cols - 1) * S.gap;
+    $("hojas").innerHTML = hojas(an / 210 + "px", 1);
+    document.querySelectorAll("#estilos button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.e === S.e); });
+    $("info").textContent = !sel ? "Marca a alguien para ver su placa." : ancho > 210 ? "Con esas medidas no caben en la hoja: quita una columna o estrecha la placa." :
+      S.e === "fondo" && !M.m.fondo ? "Para usar tu fondo, pon antes la imagen en «Tu marca»." :
+      sel + (sel === 1 ? " placa" : " placas") + " · " + Math.ceil(sel / n) + (Math.ceil(sel / n) === 1 ? " hoja" : " hojas") + " A4 · caben " + n + " por hoja";
+  }
+  function lista() {
+    $("lista").innerHTML = S.gente.map(function (p, i) {
+      return '<div class="per" data-i="' + i + '"><input class="sel" type="checkbox" aria-label="Imprimir"' + (p.on ? " checked" : "") + '><input class="t n" aria-label="Nombre" maxlength="40" value="' + M.esc(p.n) + '"><input class="t r" aria-label="Cargo" maxlength="40" value="' + M.esc(p.r) + '"><button class="b mini no" type="button" aria-label="Quitar">✕</button></div>';
+    }).join("") || '<p class="sub" style="padding:4px 18px 14px">Todavía no hay nadie. Añade a la primera persona aquí abajo.</p>';
+  }
+  function campos() {
+    NUM.concat(RAN, ["letra", "borde"]).forEach(function (k) { $(k).value = S[k]; });
+    $("nst").textContent = S.ns + " pt"; $("rst").textContent = S.rs + " pt"; $("lgt").textContent = S.lg + " %"; $("spt").textContent = S.sp;
+  }
+  function todo() { campos(); lista(); ver(); guarda(); }
+  $("lista").onchange = function (e) { var f = e.target.closest(".per"), p = f && S.gente[+f.dataset.i]; if (!p) return; if (e.target.classList.contains("sel")) p.on = e.target.checked; else if (e.target.classList.contains("n")) p.n = e.target.value.trim().toUpperCase(); else p.r = e.target.value.trim(); todo(); };
+  $("lista").onclick = function (e) { if (e.target.tagName === "BUTTON") { var i = +e.target.closest(".per").dataset.i; if (confirm("¿Quitar a " + S.gente[i].n + "?")) { S.gente.splice(i, 1); todo(); } } };
+  function anadir() { var n = $("nn").value.trim().toUpperCase(); if (!n) { $("nn").focus(); return; } S.gente.push({ n: n, r: $("nr").value.trim(), on: true }); $("nn").value = $("nr").value = ""; todo(); $("nn").focus(); }
+  $("anadir").onclick = anadir; $("nr").onkeydown = function (e) { if (e.key === "Enter") anadir(); }; $("nn").onkeydown = function (e) { if (e.key === "Enter") $("nr").focus(); };
+  $("todos").onclick = function () { S.gente.forEach(function (p) { p.on = true; }); todo(); };
+  $("ninguno").onclick = function () { S.gente.forEach(function (p) { p.on = false; }); todo(); };
+  $("vaciar").onclick = function () { if (S.gente.length && confirm("¿Quitar a las " + S.gente.length + " personas?")) { S.gente = []; todo(); } };
+  $("estilos").onclick = function (e) { if (e.target.dataset.e) { S.e = e.target.dataset.e; ver(); guarda(); } };
+  ["letra", "borde"].forEach(function (k) { $(k).onchange = function () { S[k] = this.value; ver(); guarda(); }; });
+  RAN.forEach(function (k) { $(k).oninput = function () { S[k] = +this.value; campos(); ver(); guarda(); }; });
+  NUM.forEach(function (k) { $(k).oninput = function () { var v = num(this.value, NaN); if (v >= LIM[k][0] && v <= LIM[k][1]) { S[k] = k === "cols" ? Math.round(v) : v; ver(); guarda(); } }; $(k).onchange = campos; });
+  document.querySelectorAll("[data-p]").forEach(function (b) { b.onclick = function () { var v = b.dataset.p.split(",").map(Number); S.w = v[0]; S.h = v[1]; S.cols = v[2]; S.gap = v[3]; S.margin = v[4]; todo(); }; });
+  $("print").onclick = function () { if (!S.gente.some(function (p) { return p.on; })) { alert("Marca al menos a una persona."); return; } $("imprimir").innerHTML = hojas("1mm", S.aj / 100); setTimeout(print, 60); };
+  $("bajar").onclick = function () { M.bajar("placas", S); };
+  $("abrir").onclick = function () { M.subir("placas", function (d) { cargar(d); todo(); }); };
+  var tR; addEventListener("resize", function () { clearTimeout(tR); tR = setTimeout(ver, 120); });
+  campos(); lista(); M.panel($("marca"), ver);
+  if (document.fonts && document.fonts.ready) document.fonts.load('900 20px Archivo').then(function () { return document.fonts.load('italic 400 20px Archivo'); }).then(ver, ver);
+})();
+</script>
+</body>
+</html>
