@@ -7,7 +7,7 @@
    último que cargó, cerrado. FICHAR no usa internet; MI HORARIO solo habla con el servicio de horarios. Núcleo: wfcl.js. */
 (function () {
   "use strict";
-  var VERSION = "1.1.1";
+  var VERSION = "1.1.2";
   var W = window.WFCL;
 
   var T = {
@@ -695,10 +695,13 @@
         var b = nodo("button", clase(x) + (id === hoy ? " hoy" : "") + (id === diaSel ? " sel" : ""));
         b.type = "button";
         b.appendChild(nodo("b", "", String(f.getDate())));
-        if (x.tramos.length) {
-          b.appendChild(document.createTextNode(H.hhmm(x.tramos[0][0])));
-          b.appendChild(document.createElement("br"));
-          b.appendChild(document.createTextNode(H.hhmm(x.tramos[x.tramos.length - 1][1])));
+        if (x.tramos.length) {                 // turno partido: cada tramo con su entrada y su salida (v1.1.2)
+          x.tramos.forEach(function (tr) {
+            var s = nodo("span", "tr", H.hhmm(tr[0]));
+            s.appendChild(document.createElement("br"));
+            s.appendChild(document.createTextNode(H.hhmm(tr[1])));
+            b.appendChild(s);
+          });
         } else b.appendChild(document.createTextNode({ L: "–", V: t("c_vac"), A: t("c_aus"), F: t("c_fest"), AP: t("c_ap"), P: "?" }[x.t] || ""));
         b.setAttribute("aria-label", diaLargo(f) + ": " + textoDia(x));
         b.addEventListener("click", function () { diaSel = id; pintarMes(p); });
