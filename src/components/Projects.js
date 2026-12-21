@@ -49,6 +49,7 @@ import automatismosResamania from '../assets/certificados_it/AUTOMATISMOS RESAMA
 function Projects() {
   // Estado para controlar la apertura de los detalles de cada proyecto
   const [openDetails, setOpenDetails] = useState({
+    fitnesspark2026: false,
     fitnesspark: false,
     fitnessparkProject1: false,
     woflux: false,
@@ -146,6 +147,54 @@ function Projects() {
               <div className="project-images">
                 <img src={automatismosResamania} alt="WoFlux, programa propio de gestión de clubes" loading="lazy" />
               </div>
+            </div>
+          )}
+        </li>
+
+      {/* Fitness Park 2026: implantación del sistema de gestión integral en los 8 clubes */}
+        <li>
+          <span onClick={() => toggleDetails('fitnesspark2026')} className="details-toggle">
+            Fitness Park 2026 · Implantación del sistema de gestión integral en 8 clubes {openDetails.fitnesspark2026 ? <FaCaretUp /> : <FaCaretDown />}
+          </span>
+
+          {openDetails.fitnesspark2026 && (
+            <div className="project-details">
+              <p>
+                🏋️ He diseñado y liderado la implantación del <strong>sistema de gestión integral</strong> que he creado en los
+                <strong> 8 clubes de la compañía</strong>: una operación de gran calado cuyo objetivo era que todos los managers
+                trabajáramos bajo un <strong>mismo marco organizativo</strong>, con los mismos procesos, los mismos indicadores
+                y un control exhaustivo de la salud de cada club. 📊🚀
+              </p>
+              <p>
+                🗺️ <strong>Plan de ruta por fases:</strong> piloto en mi club, validación en un segundo club y despliegue
+                progresivo en el resto. Cada puesta en marcha siguió un protocolo propio (instalación, carga del histórico,
+                configuración del club y formación del equipo), y las actualizaciones se publican de forma continua y se
+                instalan solas de noche, sin parar la operación.
+              </p>
+              <p>
+                🤝 <strong>Un mismo marco de gestión:</strong> el mismo protocolo para bajas, retenciones, impagos,
+                suspensiones, checklists de apertura y cierre, y un cierre de mes con informe ejecutivo para el director de
+                operaciones. Los resultados de los clubes se pueden comparar con las mismas reglas.
+              </p>
+              <p>
+                💻 <strong>Soporte IT en remoto:</strong> instalación, configuración de redes y servidores de base de datos
+                y resolución de incidencias a distancia en todos los clubes (sincronización entre equipos, correo corporativo,
+                actualizaciones bloqueadas…). Teletrabajo real, con varios centros a la vez.
+              </p>
+              <p>
+                🎓 <strong>Formación y acompañamiento:</strong> sesiones formativas en remoto con los managers, guías paso a
+                paso para managers y staff (en español y francés) y vídeo-tutoriales, para que el sistema se use bien y de la
+                misma manera en todos los clubes.
+              </p>
+              <p>
+                🛡️ <strong>Calidad y seguridad:</strong> más de 640 pruebas automáticas antes de cada versión, copias de
+                seguridad diarias, licencias firmadas por club y documentación de protección de datos (RGPD) para cada centro.
+              </p>
+              <p>
+                💡 <strong>Habilidades aplicadas:</strong> liderazgo de proyectos transversales, gestión del cambio,
+                estandarización de procesos, soporte IT remoto, formación de equipos, análisis de datos y KPIs, y desarrollo
+                de software a medida.
+              </p>
             </div>
           )}
         </li>
