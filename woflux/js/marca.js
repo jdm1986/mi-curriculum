@@ -2,13 +2,16 @@
    (etiquetas y placas). Todo se queda en el navegador de quien lo usa: no se envía a ningún sitio. */
 (function () {
   "use strict";
-  var K = "wf_marca", SERIE = { logo: "", fondo: "", c1: "#1f3b57", c2: "#35c0a2" };
+  /* Colores de serie: negro y el amarillo de WoFlux (23/12/2026; antes azul y verde agua). */
+  var K = "wf_marca", SERIE = { logo: "", fondo: "", c1: "#111111", c2: "#ffd600" }, ANTES = { c1: "#1f3b57", c2: "#35c0a2" };
   function leer(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
   function guardar(k, v) {
     try { localStorage.setItem(k, JSON.stringify(v)); return true; }
     catch (e) { alert("El navegador no tiene sitio para guardar esa imagen. Prueba con una más pequeña."); return false; }
   }
   var m = Object.assign({}, SERIE, leer(K, {}));
+  /* quien nunca cambió los colores (tiene guardados los de serie de antes) pasa a los nuevos */
+  if (String(m.c1).toLowerCase() === ANTES.c1 && String(m.c2).toLowerCase() === ANTES.c2) { m.c1 = SERIE.c1; m.c2 = SERIE.c2; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
   /* ¿texto claro u oscuro sobre ese color? */
   function tinta(hex) {
