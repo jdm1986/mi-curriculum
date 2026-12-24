@@ -93,6 +93,28 @@ section.s > .ancho > h2{font-size:clamp(27px,3.4vw,40px)}
 .pasos p{margin-top:5px;color:#d4d8e2;font-size:16px}
 .oscuro .parte{display:inline-block;margin-top:30px;font-size:18px;padding:13px 22px}
 footer{background:var(--tinta);color:#b9bfcc;font-size:14.5px;padding-block:20px;border-top:1px solid #343846}
+/* Fondo oscuro (24/12/2026: «le podemos poner de momento el fondo oscuro? lo prefiero»), con los colores del parte de
+   turno. Solo en pantalla: al imprimir sigue en claro, que es papel. */
+@media screen{
+  :root{--papel:#15161d;--gris:#1c2230;--linea:#343e54;--tinta-2:#a9b3c8;--panel:#1c2230;--hondo:#0f1016;color-scheme:dark}
+  body{color:var(--claro)}
+  :focus-visible{outline-color:var(--amarillo)}
+  .barra{background:var(--hondo);border-bottom:1px solid var(--linea)}
+  .portada{background:var(--hondo);border-bottom:6px solid var(--amarillo)}
+  .portada h1{color:#fff}
+  .portada .entrada{color:var(--claro-2)}
+  .portada .entrada b,.portada .entrada strong{color:var(--amarillo)}
+  .hoy,.plano:not(.foto),.zonas > div{border:1px solid var(--linea)}
+  .tres p{color:var(--claro-2)}
+  .rueda tr.ahora th{color:var(--claro)}
+  .rueda td.hoyes{outline-color:#fff}
+  .turnos [aria-pressed=true]{background:var(--amarillo);color:var(--tinta)}
+  .ojo{background:#2a2410;border-color:var(--amarillo-2);color:var(--claro)}
+  .minimos > li{border-top-color:#59647c}
+  .oscuro,footer{background:var(--hondo)}
+  .oscuro{border-top:1px solid var(--linea)}
+  footer{border-top-color:var(--linea)}
+}
 @media (max-width:860px){
   .portada .ancho,.mapa,.tres{grid-template-columns:1fr}
   .minimos{columns:1}
