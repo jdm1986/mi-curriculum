@@ -244,9 +244,10 @@ ZONING.cargar(function (C, NOMBRE) {
   var tA;
   function aviso(t) { var a = $("aviso"); a.textContent = t; a.classList.add("si"); clearTimeout(tA); tA = setTimeout(function () { a.classList.remove("si"); }, 2800); }
   function poner(t) { turno = t; marcas = leer(kT()); masMarcas = leer(kX); if (Object.keys(masMarcas).length) extra = true; abiertos = {}; pintar(); }
-  function tema(claro) { document.documentElement.classList.toggle("claro", claro); try { localStorage.setItem("wf_tema", claro ? "claro" : "oscuro"); } catch (e) {} }
+  // 24/12/2026: oscuro para todos otra vez («lo prefiero»): la elección antigua («wf_tema») ya no se lee; ◐ sigue cambiándolo.
+  function tema(claro) { document.documentElement.classList.toggle("claro", claro); try { localStorage.setItem("wf_tema_2", claro ? "claro" : "oscuro"); } catch (e) {} }
   $("tema").onclick = function () { tema(!document.documentElement.classList.contains("claro")); };
-  try { if (localStorage.getItem("wf_tema") === "claro") tema(true); } catch (e) {}
+  try { if (localStorage.getItem("wf_tema_2") === "claro") tema(true); } catch (e) {}
   $("club").textContent = " · " + C.club; $("plan").href = "limpieza.html" + location.search;
   var min = hoy.getHours() * 60 + hoy.getMinutes();
   poner(min >= 270 && min < 840 ? "M" : "T");
